@@ -7,6 +7,7 @@
 
 #include <QApplication>
 #include <QStyleHints>
+#include <QStandardPaths>
 
 #include "base/appname_global.h"
 #include "qlogger/qloggerfactory.h"
@@ -16,9 +17,9 @@
 /*****************************/
 #define QML_MODULE_URI          APPNAME_INFO_ID
 
-#define APP_LOG_FILE            "logs/log.txt"
+#define APP_LOG_FILE            "logs/log.txt"      // Relative to application writable data folder
 #define APP_LOG_NB_FILES        3
-#define APP_LOG_SIZE            (1024 * 1024 * 5) // Equals 5 megabytes (Mb)
+#define APP_LOG_SIZE            (1024 * 1024 * 5)   // Equals 5 megabytes (Mb)
 #define APP_LOG_ENABLE_CONSOLE  true
 
 /*****************************/
@@ -27,8 +28,14 @@
 
 int main(int argc, char *argv[])
 {
+    /* Set basic application properties */
+    QCoreApplication::setOrganizationName(APPNAME_INFO_COMPANY);
+    QCoreApplication::setApplicationName(APPNAME_INFO_NAME);
+    QCoreApplication::setApplicationVersion(APPNAME_VERSION_STR);
+
     /* Initialize logs */
-    QLogger::QLoggerFactory::instance().initLoggerRotating(QFileInfo(APP_LOG_FILE), APP_LOG_NB_FILES, APP_LOG_SIZE, APP_LOG_ENABLE_CONSOLE);
+    const QString logFile = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/" + APP_LOG_FILE;
+    QLogger::QLoggerFactory::instance().initLoggerRotating(QFileInfo(logFile), APP_LOG_NB_FILES, APP_LOG_SIZE, APP_LOG_ENABLE_CONSOLE);
     qInfo("Application %s is started [version: %s]", APPNAME_INFO_NAME, APPNAME_VERSION_STR);
 
     /* Choose between QML or widget app */
@@ -38,11 +45,8 @@ int main(int argc, char *argv[])
     QApplication app(argc, argv);
 #endif
 
-    /* Set application properties */
+    /* Set advanced application properties */
     app.setWindowIcon(QIcon(":/logo/main"));
-    app.setApplicationName(APPNAME_INFO_NAME);
-    app.setApplicationVersion(APPNAME_VERSION_STR);
-    app.addLibraryPath(":/plugins/imageformats");
 
     /* Manage theme */
     // Set ressources theme path

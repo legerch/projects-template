@@ -12,8 +12,9 @@
 /**********************************
  * Application informations
  *********************************/
-#define APPNAME_INFO_ID     "@PROJECT_NAME@"
-#define APPNAME_INFO_NAME   "@PRJ_READABLE_NAME@"
+#define APPNAME_INFO_ID         "@PROJECT_NAME@"
+#define APPNAME_INFO_NAME       "@PRJ_READABLE_NAME@"
+#define APPNAME_INFO_COMPANY    "@PRJ_COMPANY_NAME@"
 
 /**********************************
  * Version management
