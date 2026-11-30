@@ -14,7 +14,7 @@
 /*****************************/
 /* Macro definitions         */
 /*****************************/
-#define QML_MODULE_URI          APPNAME_INFO_NAME
+#define QML_MODULE_URI          APPNAME_INFO_ID
 
 #define APP_LOG_FILE            "logs/log.txt"
 #define APP_LOG_NB_FILES        3
