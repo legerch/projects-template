@@ -153,7 +153,7 @@ Since library header used during final application build could differ from the a
 ```cpp
 #include "libraryname/someheader.h"
 
-const QVersionNumber libSemver = qwm::getLibraryVersion();
+const auto libSemver = myns::getLibraryVersion(); // Example: "QVersionNumber" for Qt-based library, "std::string" for native one
 ```
 
 # 5. Documentation
