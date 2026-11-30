@@ -25,7 +25,7 @@
     <key>NSHumanReadableCopyright</key>
     <string>@PRJ_COPYRIGHT@</string>
     <key>LSMinimumSystemVersion</key>
-    <string></string>
+    <string>@CMAKE_OSX_DEPLOYMENT_TARGET@</string>
 
     <key>CFBundleIconFile</key>
     <string>@PRJ_ICON_NAME@.icns</string>
