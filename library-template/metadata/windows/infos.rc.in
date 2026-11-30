@@ -15,7 +15,7 @@
 /* Manage configuration      */
 /*****************************/
 
-#if defined(DEBUG)
+#if defined(_DEBUG)     /* Defined by CMake for RC compiler on debug builds (MSVC only) */
 #   define FLAG_BUILD   VS_FF_DEBUG
 #else
 #   define FLAG_BUILD   0x0L
