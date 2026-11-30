@@ -1,5 +1,5 @@
 # CMakeLists file based on project template repository: https://github.com/legerch/projects-template
-## Template file version: 2026-11-27
+## Template file version: 2026-11-30
 
 cmake_minimum_required(VERSION 3.22)
 
@@ -165,10 +165,13 @@ set(PROJECT_FILES ${PROJECT_RESSOURCES} ${PROJECT_DIR_GENERATED}/${PROJECT_FILE_
 add_library(${PROJECT_NAME} ${PROJECT_LIB_TYPE} ${PROJECT_FILES})
 add_library(${PROJECT_NAME}::${PROJECT_NAME} ALIAS ${PROJECT_NAME})    # Same target name than when using "find_package()"
 
-# Set version of library
+# Set properties of library
 set_target_properties(${PROJECT_NAME} PROPERTIES
-                        VERSION ${PROJECT_VERSION}
-                        SOVERSION ${PROJECT_VERSION_MAJOR})
+    VERSION                     ${PROJECT_VERSION}
+    SOVERSION                   ${PROJECT_VERSION_MAJOR}
+    CXX_VISIBILITY_PRESET       hidden      # Only symbols marked with "LIBRARYNAME_EXPORT" are exported (same behaviour than Windows), keep ABI under control
+    VISIBILITY_INLINES_HIDDEN   ON          # Inline functions/templates instantiations are not exported either
+)
 
 # Set minimum C++ standard required (PUBLIC: public headers also require it)
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_${PROJECT_VERSION_CPP_MIN})
