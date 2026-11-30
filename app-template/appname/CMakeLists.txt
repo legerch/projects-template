@@ -86,10 +86,6 @@ set(PROJECT_DEFS_PRIV
     "QT_MESSAGELOGCONTEXT"
 )
 
-set(PROJECT_DEFS_PUB
-
-)
-
 ## Set library linking
 ### Linking dirs
 set(PROJECT_LINKING_DIR
@@ -195,7 +191,6 @@ target_compile_options(${PROJECT_NAME} PRIVATE
 
 # Compile needed definitions
 ## Application related
-target_compile_definitions(${PROJECT_NAME} PUBLIC ${PROJECT_DEFS_PUB})
 target_compile_definitions(${PROJECT_NAME} PRIVATE ${PROJECT_DEFS_PRIV})
 
 # Set properties of application
