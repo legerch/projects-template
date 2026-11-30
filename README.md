@@ -55,7 +55,7 @@ This is just a template folder, multiple files will have to be adjusted to the l
       - Use `GTest::gtest` instead of `GTest::gtest_main`
     - If library doesn't use _Qt framework_: simply remove all _Qt_ related lines and delete `main.cpp` file
   - `helpers/`: Contains classes that can be helpful during test execution
-    - Class `TestRsc` is useful to manage external files: to compare an input and output files instead of harcoding those in test sources
+    - Class `TestsRsc` is useful to manage external files: to compare an input and output files instead of harcoding those in test sources
   - `external-ressources`: Contains input/output test files, don't put headers or sources file in it, this is a ressource directory
 
 ## 1.2. Library helpers
