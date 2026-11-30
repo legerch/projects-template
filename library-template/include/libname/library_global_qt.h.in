@@ -62,7 +62,7 @@
  * Deprecations warnings
  *********************************/
 #define LIBRARYNAME_DEPREC              [[deprecated]]          /**< Use to mark a method as deprecated. \n\code{.cpp}LIBRARYNAME_DEPREC void myOldFct(); \endcode */
-#define LIBRARYNAME_DEPREC_X(reason)    [[deprecated(reason)]] 	/**< Use to mark a method as deprecated and specify a reason. \n\code{.cpp}LIBRARYNAME_DEPREC_X("Use myNewFct() instead") void myOldFunc(); \endcode */
+#define LIBRARYNAME_DEPREC_X(reason)    [[deprecated(reason)]]  /**< Use to mark a method as deprecated and specify a reason. \n\code{.cpp}LIBRARYNAME_DEPREC_X("Use myNewFct() instead") void myOldFunc(); \endcode */
 
 /**********************************
  * Custom macros used to detect custom

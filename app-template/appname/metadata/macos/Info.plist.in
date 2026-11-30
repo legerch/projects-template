@@ -7,28 +7,28 @@
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleDevelopmentRegion</key>
-	<string>en</string>
+    <string>en</string>
 
     <key>CFBundleIdentifier</key>
     <string>com.@PRJ_COMPANY_ID@.@PRJ_ID@</string>
     <key>CFBundleName</key>
-	<string>@PRJ_ID@</string>
+    <string>@PRJ_ID@</string>
     <key>CFBundleDisplayName</key>
-	<string>@PRJ_READABLE_NAME@</string>
+    <string>@PRJ_READABLE_NAME@</string>
     <key>CFBundleExecutable</key>
-	<string>@PRJ_ID@</string>
+    <string>@PRJ_ID@</string>
 
     <key>CFBundleVersion</key>
     <string>@PROJECT_VERSION@</string>
     <key>NSHumanReadableCopyright</key>
     <string>@PRJ_COPYRIGHT@</string>
     <key>LSMinimumSystemVersion</key>
-	<string></string>
+    <string></string>
 
     <key>CFBundleIconFile</key>
-	<string>@PRJ_ICON_NAME@.icns</string>
+    <string>@PRJ_ICON_NAME@.icns</string>
 
     <key>NSPrincipalClass</key>
-	<string>NSApplication</string>
+    <string>NSApplication</string>
 </dict>
 </plist>
