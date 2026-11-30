@@ -8,8 +8,9 @@
  */
 
 #include <windows.h>
+#pragma code_page(65001)                /* File in UTF-8 encoding */
 
-#define IS_LIBRARY  @PRJ_IS_LIBRARY@     /* Set by CMake: 1 for library, 0 for application */
+#define IS_LIBRARY  @PRJ_IS_LIBRARY@    /* Set by CMake: 1 for library, 0 for application */
 
 /*****************************/
 /* Manage configuration      */
