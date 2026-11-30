@@ -112,6 +112,7 @@ Installed files are:
 This library provide some **CMake** build options:
 - `LIBRARYNAME_INSTALL`: Enable install rules (`cmake --install`). Default to `ON` when library is the main project, `OFF` when used via `add_subdirectory()` (avoid to install library headers/binaries along with parent project).
 - `LIBRARYNAME_BUILD_TESTS`: Enable build of unit tests (require [GoogleTest][gtest-repo]). Default to `ON`.
+- `LIBRARYNAME_BUILD_SHARED`: Build as shared library. Default to value of `BUILD_SHARED_LIBS` if set, `ON` otherwise.
 - _add here your custom CMake library options, for each, add: the name, the default value, when to use and what consequences_
 
 ## 3.3. Run tests

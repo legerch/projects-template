@@ -6,7 +6,7 @@
  *
  * \note
  * Based on <a href="https://github.com/legerch/projects-template">Projects template repository</a>.
- * Template file version: 2026-11-25
+ * Template file version: 2026-11-27
  */
 
 #include <QtGlobal>
@@ -48,7 +48,11 @@
 /**********************************
  * Library management
  *********************************/
-#if defined(LIBRARYNAME_LIBRARY_BUILD)
+#cmakedefine LIBRARYNAME_STATIC  /**< Defined by CMake when library is built as static library */
+
+#if defined(LIBRARYNAME_STATIC)
+#  define LIBRARYNAME_EXPORT
+#elif defined(LIBRARYNAME_LIBRARY_BUILD)
 #  define LIBRARYNAME_EXPORT Q_DECL_EXPORT
 #else
 #  define LIBRARYNAME_EXPORT Q_DECL_IMPORT

@@ -35,6 +35,22 @@ set(CMAKE_AUTORCC ON)
 option(LIBRARYNAME_BUILD_TESTS "Enable build of unit tests (require GoogleTest)." ON)
 option(LIBRARYNAME_INSTALL "Enable install rules (default: only when library is the main project)." ${PROJECT_IS_TOP_LEVEL})
 
+## Library type: follow "BUILD_SHARED_LIBS" if set (standard CMake variable, used by vcpkg for example), shared library otherwise
+if(DEFINED BUILD_SHARED_LIBS)
+    set(LIBRARYNAME_BUILD_SHARED_DEFAULT ${BUILD_SHARED_LIBS})
+else()
+    set(LIBRARYNAME_BUILD_SHARED_DEFAULT ON)
+endif()
+option(LIBRARYNAME_BUILD_SHARED "Build as shared library (default: value of BUILD_SHARED_LIBS if set, ON otherwise)." ${LIBRARYNAME_BUILD_SHARED_DEFAULT})
+
+if(LIBRARYNAME_BUILD_SHARED)
+    set(PROJECT_LIB_TYPE SHARED)
+else()
+    set(PROJECT_LIB_TYPE STATIC)
+    set(LIBRARYNAME_STATIC ON)      # Used by generated global header (export macros)
+endif()
+message(STATUS "Project \"${PROJECT_NAME}\" will be built as ${PROJECT_LIB_TYPE} library")
+
 # Manage global compiler options
 ## For MSVC: force to read source code as UTF-8 file (already default behaviour on GCC/Clang)
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
@@ -121,9 +137,11 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
         "WIN32_LEAN_AND_MEAN=1"
     )
 
-    set(PROJECT_RESSOURCES ${PROJECT_RESSOURCES}
-        ${PROJECT_DIR_GENERATED}/${PROJECT_FILE_OS_METADATA_WINDOWS}
-    )
+    if(LIBRARYNAME_BUILD_SHARED)    # Static library is merged into application, its metadata would conflict with application ones
+        set(PROJECT_RESSOURCES ${PROJECT_RESSOURCES}
+            ${PROJECT_DIR_GENERATED}/${PROJECT_FILE_OS_METADATA_WINDOWS}
+        )
+    endif()
 endif()
 
 # Finalize Qt packages managements
@@ -143,7 +161,7 @@ list(TRANSFORM PROJECT_SOURCES PREPEND "${PROJECT_DIR_PRIV_SOURCES}/")
 set(PROJECT_FILES ${PROJECT_RESSOURCES} ${PROJECT_DIR_GENERATED}/${PROJECT_FILE_GLOBAL} ${PROJECT_HEADERS_PUBLIC} ${PROJECT_HEADERS_PRIVATE} ${PROJECT_SOURCES})
 
 # Add files to the library
-add_library(${PROJECT_NAME} SHARED ${PROJECT_FILES})
+add_library(${PROJECT_NAME} ${PROJECT_LIB_TYPE} ${PROJECT_FILES})
 add_library(${PROJECT_NAME}::${PROJECT_NAME} ALIAS ${PROJECT_NAME})    # Same target name than when using "find_package()"
 
 # Set version of library

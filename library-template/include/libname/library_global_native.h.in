@@ -6,7 +6,7 @@
  *
  * \note
  * Based on <a href="https://github.com/legerch/projects-template">Projects template repository</a>.
- * Template file version: 2026-11-25
+ * Template file version: 2026-11-27
  */
 
 /**********************************
@@ -46,18 +46,18 @@
 /**********************************
  * Library management
  *********************************/
-#ifdef __GNUC__
-#   if defined(LIBRARYNAME_LIBRARY_BUILD)
-#       define LIBRARYNAME_EXPORT __attribute__((visibility("default")))
-#   else
-#       define LIBRARYNAME_EXPORT
-#   endif
-#else
+#cmakedefine LIBRARYNAME_STATIC  /**< Defined by CMake when library is built as static library */
+
+#if defined(LIBRARYNAME_STATIC)
+#   define LIBRARYNAME_EXPORT
+#elif defined(_WIN32)   /* Windows (MSVC, MinGW, clang-cl): symbols must be explicitly exported/imported */
 #   if defined(LIBRARYNAME_LIBRARY_BUILD)
 #       define LIBRARYNAME_EXPORT __declspec(dllexport)
 #   else
 #       define LIBRARYNAME_EXPORT __declspec(dllimport)
 #   endif
+#else                   /* Linux, macOS (GCC, Clang) */
+#   define LIBRARYNAME_EXPORT __attribute__((visibility("default")))
 #endif
 
 /**********************************

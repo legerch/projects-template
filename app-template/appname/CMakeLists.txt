@@ -191,8 +191,6 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE ${PROJECT_DEFS_PRIV})
 
 # Set properties of application
 set_target_properties(${PROJECT_NAME} PROPERTIES
-    VERSION                     ${PROJECT_VERSION}
-    SOVERSION                   ${PROJECT_VERSION_MAJOR}
     MACOSX_BUNDLE               TRUE
     MACOSX_BUNDLE_INFO_PLIST    ${PROJECT_DIR_GENERATED}/${PROJECT_FILE_OS_METADATA_MACOS}
     WIN32_EXECUTABLE            TRUE

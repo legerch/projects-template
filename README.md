@@ -31,7 +31,8 @@ This is just a template folder, multiple files will have to be adjusted to the l
     - Set files and dependencies to use
   - `cmake/Config.cmake.in`: Package configuration file used by `find_package()` when library is installed
     - Qt dependencies are managed automatically
-    - Other **public** dependencies (set in `PROJECT_LINKING_LIB_PUB`) must be added **manually** via `find_dependency()`, private ones must not be added
+    - Other **public** dependencies (set in `PROJECT_LINKING_LIB_PUB`) must be added **manually** via `find_dependency()`
+    - **Private** dependencies (set in `PROJECT_LINKING_LIB_PRIV`) must be added **manually** in the _static library_ block (only imported targets, system libraries names don't need anything)
 - Library files:
   - `include/libname/`:
     - Rename it to the library name, this is the name that will be used when someone will include one of the headers
