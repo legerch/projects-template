@@ -4,12 +4,12 @@
  * - https://learn.microsoft.com/en-us/windows/win32/menurc/versioninfo-resource
  *
  * Based on project template repository: https://github.com/legerch/projects-template
- * Template file version: 2025-08-04 
+ * Template file version: 2026-11-30
  */
 
 #include <windows.h>
 
-#define IS_LIBRARY  1
+#define IS_LIBRARY  @PRJ_IS_LIBRARY@     /* Set by CMake: 1 for library, 0 for application */
 
 /*****************************/
 /* Manage configuration      */

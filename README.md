@@ -23,7 +23,7 @@ This is just a template folder, multiple files will have to be adjusted to the l
   - `.gitignore`: Contains minimal files/folder to ignore, should be ready to go.
   - `metadata/`: Contains metadata files that can be used by OSes to determine libraries properties (note that for libraries, only _Windows OS_ have those metadata files)
     - `windows/infos.rc.in`:
-      - Simply verify that macro `IS_LIBRARY` is set to `1`, all others fields will be generated automatically by _CMake_ in `windows/infos.rc` file.
+      - All fields will be generated automatically by _CMake_ in `windows/infos.rc` file.
 - Build files:
   - `CMakelists.txt`: Allow to build the library with **CMake** build system
     - Set project properties/informations
@@ -81,7 +81,7 @@ Application template is available at [application template][template-app] folder
   - `ressources.qrc`: This file will contains all assets ressources needed by the application
 - Metadata files (`metadata/`): Contains metadata files that can be used by OSes to determine application properties
   - **Windows:** (`windows/infos.rc.in`)
-    - Simply verify that macro `IS_LIBRARY` is set to `0`, all others fields will be generated automatically by _CMake_ in `windows/infos.rc` file.
+    - All fields will be generated automatically by _CMake_ in `windows/infos.rc` file.
     - Add application icon at `.ico` format in `assets/logos/`
   - **Mac OS:** (`macos/Infos.plist.in`)
     - All fields should be generated automatically.
