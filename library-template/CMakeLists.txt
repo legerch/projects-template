@@ -169,6 +169,7 @@ add_library(${PROJECT_NAME}::${PROJECT_NAME} ALIAS ${PROJECT_NAME})    # Same ta
 set_target_properties(${PROJECT_NAME} PROPERTIES
     VERSION                     ${PROJECT_VERSION}
     SOVERSION                   ${PROJECT_VERSION_MAJOR}
+    DEBUG_POSTFIX               d           # Debug and release binaries can be installed side by side (same convention than Qt)
     CXX_VISIBILITY_PRESET       hidden      # Only symbols marked with "LIBRARYNAME_EXPORT" are exported (same behaviour than Windows), keep ABI under control
     VISIBILITY_INLINES_HIDDEN   ON          # Inline functions/templates instantiations are not exported either
 )
