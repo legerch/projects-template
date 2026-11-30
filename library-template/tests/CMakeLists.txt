@@ -1,5 +1,5 @@
 # CMakeLists file based on project template repository: https://github.com/legerch/projects-template
-## Template file version: 2026-11-27
+## Template file version: 2026-11-30
 
 cmake_minimum_required(VERSION 3.22)
 
@@ -61,18 +61,18 @@ set(PROJECT_LINKING_LIB
 )
 
 ## Set tests files
-set(FILES_HEADERS
+set(PROJECT_HEADERS
     helpers/testsrsc.h
 )
 
-set(FILES_SOURCES
+set(PROJECT_SOURCES
     helpers/testsrsc.cpp
     
     #main.cpp               # Useful only if custom main loop is used
 )
 
 # Add files to the test application
-set(PROJECT_FILES ${FILES_HEADERS} ${FILES_SOURCES})
+set(PROJECT_FILES ${PROJECT_HEADERS} ${PROJECT_SOURCES})
 add_executable(${PROJECT_NAME} ${PROJECT_FILES})
 
 # Set minimum C++ standard required
