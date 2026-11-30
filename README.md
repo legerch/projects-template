@@ -92,7 +92,7 @@ Application template is available at [application template][template-app] folder
     - Add application icon at `.icns` format in `assets/logos/`
 - Build files:
   - `CMakelists.txt`: Allow to build the application with **CMake** build system
-    - Set project properties/informations (`PRJ_ID` is also used as **QML module URI**: only letters, digits, `_` or `.` are allowed, no `-`)
+    - Set project properties/informations (`PRJ_ID` is also used as **QML module URI** and **macOS bundle identifier**: only letters and digits are allowed, no `-` or `_`)
     - Specific to _Qt framework_:
       - If not using it, simply remove all _Qt_ related lines
       - QML support is also set, disable it via option `APPNAME_USE_QML` if not using QML files

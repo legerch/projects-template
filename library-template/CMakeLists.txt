@@ -6,7 +6,7 @@ cmake_minimum_required(VERSION 3.22)
 # Set project properties
 set(PRJ_COMPANY_ID          mycompanyid)
 set(PRJ_COMPANY_NAME        "My Company")
-set(PRJ_ID                  mylibraryid)
+set(PRJ_ID                  mylibraryid)        # Only letters and digits allowed (no "-" or "_")
 set(PRJ_READABLE_NAME       "My Great Library")
 set(PRJ_VERSION_SEMANTIC    0.0.1)
 set(PRJ_IS_LIBRARY          1)
