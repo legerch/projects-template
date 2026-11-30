@@ -26,7 +26,7 @@
 	<string></string>
 
     <key>CFBundleIconFile</key>
-	<string>@PRJ_ICON@.icns</string>
+	<string>@PRJ_ICON_NAME@.icns</string>
 
     <key>NSPrincipalClass</key>
 	<string>NSApplication</string>

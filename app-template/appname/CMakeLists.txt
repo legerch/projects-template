@@ -147,6 +147,15 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
     set(PROJECT_RESSOURCES ${PROJECT_RESSOURCES}
         ${PROJECT_DIR_GENERATED}/${PROJECT_FILE_OS_METADATA_WINDOWS}
     )
+    
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+    ## Application icon: must be copied inside bundle "Resources" folder (referenced by "CFBundleIconFile" in "Info.plist")
+    set(PROJECT_FILE_ICON_MACOS "${PRJ_ICON}.icns")
+    set_source_files_properties(${PROJECT_FILE_ICON_MACOS} PROPERTIES MACOSX_PACKAGE_LOCATION "Resources")
+
+    set(PROJECT_RESSOURCES ${PROJECT_RESSOURCES}
+        ${PROJECT_FILE_ICON_MACOS}
+    )
 endif()
 
 # Manage options
