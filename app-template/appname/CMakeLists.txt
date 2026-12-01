@@ -17,7 +17,7 @@ set(PRJ_HOMEPAGE_URL        "https://github.com/")
 set(PRJ_ICON_NAME           "myiconname")
 
 set(PROJECT_NAME ${PRJ_ID})
-set(PROJECT_VERSION_CPP_MIN 17)
+set(PROJECT_VERSION_MIN_CPP 17)
 
 # Set project configuration
 ## Generic properties
@@ -43,7 +43,7 @@ option(APPNAME_USE_QML "Enable to use QML instead of Widgets." OFF)
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
 
 # Set minimum C++ standard required (enforced on target via "target_compile_features()")
-message(STATUS "Project \"${PROJECT_NAME}\" will use at least C++ standard ${PROJECT_VERSION_CPP_MIN}")
+message(STATUS "Project \"${PROJECT_NAME}\" will use at least C++ standard ${PROJECT_VERSION_MIN_CPP}")
 
 # Set needed packages
 ## Qt packages
@@ -177,7 +177,7 @@ else()
 endif()
 
 # Set minimum C++ standard required
-target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_${PROJECT_VERSION_CPP_MIN})
+target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_${PROJECT_VERSION_MIN_CPP})
 
 # Link needed libraries
 target_link_directories(${PROJECT_NAME} PRIVATE ${PROJECT_LINKING_DIR})

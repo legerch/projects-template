@@ -11,7 +11,7 @@ set(PROJECT_NAME ${PRJ_ID}-tests)     # "PRJ_ID" is inherited from library proje
 project(${PROJECT_NAME} LANGUAGES CXX)
 
 # Set minimum C++ standard required (inherited from library project, enforced on target via "target_compile_features()")
-message(STATUS "Project \"${PROJECT_NAME}\" will use at least C++ standard ${PROJECT_VERSION_CPP_MIN}")
+message(STATUS "Project \"${PROJECT_NAME}\" will use at least C++ standard ${PROJECT_VERSION_MIN_CPP}")
 
 ## Qt specific properties
 set(CMAKE_AUTOUIC ON)
@@ -76,7 +76,7 @@ set(PROJECT_FILES ${PROJECT_HEADERS} ${PROJECT_SOURCES})
 add_executable(${PROJECT_NAME} ${PROJECT_FILES})
 
 # Set minimum C++ standard required
-target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_${PROJECT_VERSION_CPP_MIN})
+target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_${PROJECT_VERSION_MIN_CPP})
 
 # Link needed libraries
 target_link_directories(${PROJECT_NAME} PRIVATE ${PROJECT_LINKING_DIR})

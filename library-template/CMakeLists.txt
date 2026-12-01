@@ -16,7 +16,7 @@ set(PRJ_COPYRIGHT           "Copyright (c) 2025 ${PRJ_COMPANY_NAME} (${PRJ_LICEN
 set(PRJ_HOMEPAGE_URL        "https://github.com/")
 
 set(PROJECT_NAME ${PRJ_ID})
-set(PROJECT_VERSION_CPP_MIN 17)
+set(PROJECT_VERSION_MIN_CPP 17)
 
 # Set project configuration
 ## Generic properties
@@ -57,7 +57,7 @@ message(STATUS "Project \"${PROJECT_NAME}\" will be built as ${PROJECT_LIB_TYPE}
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
 
 # Set minimum C++ standard required (enforced on target via "target_compile_features()")
-message(STATUS "Project \"${PROJECT_NAME}\" will use at least C++ standard ${PROJECT_VERSION_CPP_MIN}")
+message(STATUS "Project \"${PROJECT_NAME}\" will use at least C++ standard ${PROJECT_VERSION_MIN_CPP}")
 
 # Set needed packages
 ## Qt packages
@@ -175,7 +175,7 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
 )
 
 # Set minimum C++ standard required (PUBLIC: public headers also require it)
-target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_${PROJECT_VERSION_CPP_MIN})
+target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_${PROJECT_VERSION_MIN_CPP})
 
 # Link needed libraries
 target_link_directories(${PROJECT_NAME} PRIVATE ${PROJECT_LINKING_DIR})
