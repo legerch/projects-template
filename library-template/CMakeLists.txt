@@ -174,6 +174,7 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
     VERSION                     ${PROJECT_VERSION}
     SOVERSION                   ${PROJECT_VERSION_MAJOR}
     DEBUG_POSTFIX               d           # Debug and release binaries can be installed side by side (same convention than Qt)
+    POSITION_INDEPENDENT_CODE   ON          # Position-independent code (PIC) refers to machine code that executes properly regardless of its absolute memory address
     CXX_VISIBILITY_PRESET       hidden      # Only symbols marked with "LIBRARYNAME_EXPORT" are exported (same behaviour than Windows), keep ABI under control
     VISIBILITY_INLINES_HIDDEN   ON          # Inline functions/templates instantiations are not exported either
 )
