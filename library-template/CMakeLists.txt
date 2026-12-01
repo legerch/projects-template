@@ -251,7 +251,9 @@ if(LIBRARYNAME_INSTALL)
     ## Public headers (keep sub-directories structure, exclude ".in" template files)
     install(DIRECTORY "${PROJECT_DIR_PUBLIC_HEADERS}/"
         DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}"
-        FILES_MATCHING PATTERN "*.h"
+        FILES_MATCHING
+            PATTERN "*.h"
+            PATTERN "*.hpp"
     )
 
     ## Generated public headers
