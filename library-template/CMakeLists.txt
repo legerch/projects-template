@@ -17,8 +17,12 @@ set(PRJ_HOMEPAGE_URL        "https://github.com/")
 
 set(PROJECT_NAME ${PRJ_ID})
 set(PROJECT_VERSION_MIN_CPP 17)
+set(PROJECT_VERSION_MIN_MACOS "12.0")   # Minimum supported MacOS version, format "major.minor"
 
 # Set project configuration
+## MacOS: minimum supported version
+set(CMAKE_OSX_DEPLOYMENT_TARGET "${PROJECT_VERSION_MIN_MACOS}" CACHE STRING "Minimum MacOS version to target")
+
 ## Generic properties
 project(${PROJECT_NAME}
     LANGUAGES       CXX

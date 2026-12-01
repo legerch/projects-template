@@ -18,8 +18,12 @@ set(PRJ_ICON_NAME           "myiconname")
 
 set(PROJECT_NAME ${PRJ_ID})
 set(PROJECT_VERSION_MIN_CPP 17)
+set(PROJECT_VERSION_MIN_MACOS "12.0")   # Minimum supported MacOS version, format "major.minor"
 
 # Set project configuration
+## MacOS: minimum supported version
+set(CMAKE_OSX_DEPLOYMENT_TARGET "${PROJECT_VERSION_MIN_MACOS}" CACHE STRING "Minimum MacOS version to target")
+
 ## Generic properties
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 project(${PROJECT_NAME}
