@@ -51,7 +51,7 @@ message(STATUS "Project \"${PROJECT_NAME}\" will use at least C++ standard ${PRO
 
 # Set needed packages
 ## Qt packages
-find_package(QT NAMES Qt6 Qt5)  # Load Qt CMake specific cfg (allow to have access to ${QT_VERSION_MAJOR} for example)
+find_package(QT NAMES Qt6 Qt5 REQUIRED)     # Load Qt CMake specific cfg (set ${QT_VERSION_MAJOR})
 set(PROJECT_QT_COMPONENTS
     Core
 )
@@ -59,7 +59,7 @@ set(PROJECT_QT_COMPONENTS
 find_package(Qt${QT_VERSION_MAJOR} COMPONENTS ${PROJECT_QT_COMPONENTS} REQUIRED)
 list(TRANSFORM PROJECT_QT_COMPONENTS PREPEND "Qt${QT_VERSION_MAJOR}::" OUTPUT_VARIABLE PROJECT_QT_PACKAGES)
 
-if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
+if(QT_VERSION_MAJOR GREATER_EQUAL 6)
     qt_standard_project_setup(REQUIRES 6.8)
 endif()
 
@@ -130,7 +130,7 @@ if(APPNAME_USE_QML)
         APPNAME_USE_QML
     )
 
-    if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
+    if(QT_VERSION_MAJOR GREATER_EQUAL 6)
         list(TRANSFORM PROJECT_UI_QML PREPEND "ui/qml/qt6/")
     else()
         set(PROJECT_RESSOURCES ${PROJECT_RESSOURCES} ui/qml/qt5/qml.qrc)
@@ -165,7 +165,7 @@ endif()
 # Add files to the application
 set(PROJECT_FILES ${PROJECT_DIR_GENERATED}/${PROJECT_FILE_GLOBAL} ${PROJECT_HEADERS} ${PROJECT_SOURCES} ${PROJECT_UI_WIDGETS} ${PROJECT_RESSOURCES})
 
-if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
+if(QT_VERSION_MAJOR GREATER_EQUAL 6)
     qt_add_executable(${PROJECT_NAME} ${PROJECT_FILES})
 
     if(APPNAME_USE_QML)

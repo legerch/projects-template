@@ -23,7 +23,7 @@ set(CMAKE_AUTORCC ON)
 
 # Set needed packages
 ## Qt packages
-find_package(QT NAMES Qt6 Qt5)  # Load Qt CMake specific cfg (allow to have access to ${QT_VERSION_MAJOR} for example)
+find_package(QT NAMES Qt6 Qt5 REQUIRED)     # Load Qt CMake specific cfg (set ${QT_VERSION_MAJOR})
 set(PROJECT_QT_COMPONENTS
     Core
     Test
