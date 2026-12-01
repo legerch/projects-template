@@ -101,7 +101,10 @@ set(PROJECT_DEFS_PUB
 )
 
 ## Set library linking
-### Linking dirs
+### Linking dirs: avoid if possible, prefer imported targets or full library paths in linking libs
+#### Example on how to avoid using it when a package only provides a directory (search only inside it, ignore system libraries):
+####    find_library(LIBRARYNAME_FFMPEG_AVCODEC NAMES avcodec PATHS ${FFMPEG_LIBRARY_DIRS} REQUIRED NO_DEFAULT_PATH)
+####    Then add "${LIBRARYNAME_FFMPEG_AVCODEC}" to linking libs
 set(PROJECT_LINKING_DIR
 
 )
