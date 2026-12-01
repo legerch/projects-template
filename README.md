@@ -50,10 +50,11 @@ This is just a template folder, multiple files will have to be adjusted to the l
 - Test files:
   - `CMakelists.txt`:
     - Set test application needed files
-    - By default, _[Google Tests][repo-gtest]_ main loop is used (`GTest::gtest_main`): running a Qt event loop for the tests is generally **not needed**
-    - If a Qt event loop is needed (to test signals with [_QSignalSpy_][qt-class-qsignalspy] for example), use the custom main loop instead:
+    - By default, _[Google Tests][repo-gtest]_ main function is used (`GTest::gtest_main`): enough when tested classes don't need a Qt application instance
+    - If a Qt application instance is needed (`QTimer`, `QNetworkAccessManager`, signals waited with [_QSignalSpy_][qt-class-qsignalspy], etc...), use the custom main function instead:
       - Add `main.cpp` file to the tests sources
       - Use `GTest::gtest` instead of `GTest::gtest_main`
+      - Tests waiting for a signal must use `QSignalSpy::wait()` or `QTest::qWait()` (events are processed while waiting)
     - If library doesn't use _Qt framework_: simply remove all _Qt_ related lines and delete `main.cpp` file
   - `helpers/`: Contains classes that can be helpful during test execution
     - Class `TestsRsc` is useful to manage external files: to compare an input and output files instead of harcoding those in test sources
