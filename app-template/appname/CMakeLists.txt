@@ -1,7 +1,7 @@
 # CMakeLists file based on project template repository: https://github.com/legerch/projects-template
 ## Template file version: 2026-12-01
 
-cmake_minimum_required(VERSION 3.22)
+cmake_minimum_required(VERSION 3.28)
 
 # Set project properties
 set(PRJ_COMPANY_ID          mycompanyid)

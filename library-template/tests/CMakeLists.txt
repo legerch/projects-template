@@ -1,7 +1,7 @@
 # CMakeLists file based on project template repository: https://github.com/legerch/projects-template
 ## Template file version: 2026-12-01
 
-cmake_minimum_required(VERSION 3.22)
+cmake_minimum_required(VERSION 3.28)
 
 # Set project properties
 set(PROJECT_NAME ${PRJ_ID}-tests)     # "PRJ_ID" is inherited from library project
@@ -124,7 +124,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}) 
 # Windows: copy needed DLLs (library, Qt, etc...) next to tests executable, otherwise it can't be started
 if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
     add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_RUNTIME_DLLS:${PROJECT_NAME}> $<TARGET_FILE_DIR:${PROJECT_NAME}>
+        COMMAND ${CMAKE_COMMAND} -E copy -t $<TARGET_FILE_DIR:${PROJECT_NAME}> $<TARGET_RUNTIME_DLLS:${PROJECT_NAME}>
         COMMAND_EXPAND_LISTS
     )
 endif()
