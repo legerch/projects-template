@@ -1,5 +1,5 @@
 # CMakeLists file based on project template repository: https://github.com/legerch/projects-template
-## Template file version: 2026-11-30
+## Template file version: 2026-12-01
 
 cmake_minimum_required(VERSION 3.22)
 
@@ -77,6 +77,7 @@ add_executable(${PROJECT_NAME} ${PROJECT_FILES})
 
 # Set minimum C++ standard required
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_${PROJECT_VERSION_MIN_CPP})
+set_target_properties(${PROJECT_NAME} PROPERTIES CXX_EXTENSIONS OFF)    # Use standard C++ only ("-std=c++17" instead of "-std=gnu++17" on GCC/Clang)
 
 # Link needed libraries
 target_link_directories(${PROJECT_NAME} PRIVATE ${PROJECT_LINKING_DIR})
