@@ -21,7 +21,7 @@ Type=Scalable
 
 [status/512]
 Size=512
-Context=Actions
+Context=Status
 MinSize=16
 MaxSize=512
 Type=Scalable
