@@ -1,19 +1,16 @@
 #include "gtest/gtest.h"
 
 #include <QCoreApplication>
-#include <QTimer>
 
+/*!
+ * Custom main: only needed when tests use Qt classes requiring an application instance (QTimer, QNetworkAccessManager, etc...).
+ * Tests waiting for a signal must use "QSignalSpy::wait()" or "QTest::qWait()" (events are processed while waiting),
+ * same behaviour than Qt "QTEST_MAIN()" macro.
+ */
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
 
     ::testing::InitGoogleTest(&argc, argv);
-    int resultTest = RUN_ALL_TESTS();
-
-    QTimer exitTimer;
-    QObject::connect(&exitTimer, &QTimer::timeout, &app, QCoreApplication::quit);
-    exitTimer.start(0);
-
-    app.exec();
-    return resultTest;
+    return RUN_ALL_TESTS();
 }
