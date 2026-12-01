@@ -25,7 +25,6 @@ set(PROJECT_VERSION_MIN_MACOS "12.0")   # Minimum supported MacOS version, forma
 set(CMAKE_OSX_DEPLOYMENT_TARGET "${PROJECT_VERSION_MIN_MACOS}" CACHE STRING "Minimum MacOS version to target")
 
 ## Generic properties
-set(CMAKE_INCLUDE_CURRENT_DIR ON)
 project(${PROJECT_NAME}
     LANGUAGES       CXX
     VERSION         "${PRJ_VERSION_SEMANTIC}"
@@ -222,6 +221,12 @@ target_compile_options(${PROJECT_NAME} PRIVATE
 # Compile needed definitions
 ## Application related
 target_compile_definitions(${PROJECT_NAME} PRIVATE ${PROJECT_DEFS_PRIV})
+
+# Specify include directories
+target_include_directories(${PROJECT_NAME} PRIVATE
+    ${PROJECT_DIR_ROOT}         # Allow to include files relative to application root folder (example: "ui/widgets/menu/menubar.h")
+    ${PROJECT_DIR_GENERATED}    # Generated files (example: "base/appname_global.h")
+)
 
 # Set properties of application
 set_target_properties(${PROJECT_NAME} PROPERTIES
