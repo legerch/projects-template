@@ -2,9 +2,17 @@
 .DS_Store
 
 # IDE Configuration
+.idea/
+.vs/
 .vscode/
-*.user
 *.code-workspace
+*.user
+CMakeUserPresets.json
+
+# Tools cache/generated files
+.cache/
+compile_commands.json
 
 # Binaries
 build/
+out/
