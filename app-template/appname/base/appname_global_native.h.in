@@ -6,7 +6,7 @@
  *
  * \note
  * Based on <a href="https://github.com/legerch/projects-template">Projects template repository</a>.
- * Template file version: 2026-11-30
+ * Template file version: 2026-12-01
  */
 
 /**********************************
@@ -58,7 +58,7 @@
  * - GCC: https://gcc.gnu.org/onlinedocs/gcc-13.2.0/cpp/_005f_005fhas_005fbuiltin.html
  * - Clang: https://clang.llvm.org/docs/LanguageExtensions.html#has-builtin
  *********************************/
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__has_builtin)
 #   define APPNAME_BUILTIN(x)  __has_builtin(x)
 #else
 #   define APPNAME_BUILTIN(x)  0
