@@ -190,9 +190,33 @@ target_link_libraries(${PROJECT_NAME} PRIVATE ${PROJECT_LINKING_LIB})
 
 # Specify compiler options
 target_compile_options(${PROJECT_NAME} PRIVATE
-    $<$<CXX_COMPILER_ID:GNU>:-Wall -Wextra -Werror=return-type -Wshadow -Wlogical-op -Wduplicated-cond -Wduplicated-branches>
-    $<$<CXX_COMPILER_ID:Clang,AppleClang>:-Wall -Wextra -Werror=return-type -Wshadow>
-    $<$<CXX_COMPILER_ID:MSVC>:/W4 /wd4251 /we4715 /permissive- /Zc:__cplusplus>
+    ## GCC
+    $<$<CXX_COMPILER_ID:GNU>:
+        -Wall                       # Enable most common warnings
+        -Wextra                     # Enable additional warnings (unused parameters, etc...)
+        -Werror=return-type         # Missing "return" in a non-void function is an error (undefined behaviour otherwise)
+        -Wshadow                    # Warn when a variable hides another one (local, member, global)
+        -Wlogical-op                # Warn about suspicious logical operations (like "a == 1 && a == 1")
+        -Wduplicated-cond           # Warn about same condition used multiple times in an "if/else if" chain
+        -Wduplicated-branches       # Warn when "if" and "else" branches are identical
+    >
+
+    ## Clang/AppleClang
+    $<$<CXX_COMPILER_ID:Clang,AppleClang>:
+        -Wall                       # Enable most common warnings
+        -Wextra                     # Enable additional warnings (unused parameters, etc...)
+        -Werror=return-type         # Missing "return" in a non-void function is an error (undefined behaviour otherwise)
+        -Wshadow                    # Warn when a variable hides another one (local, member, global)
+    >
+
+    ## MSVC
+    $<$<CXX_COMPILER_ID:MSVC>:
+        /W4                         # High warning level (equivalent of "-Wall -Wextra")
+        /we4715                     # C4715 warning "not all control paths return a value" is an error (same as "-Werror=return-type")
+        /wd4251                     # Disable C4251 warning: "class needs to have dll-interface" (noise when exported classes use STL/Qt members)
+        /permissive-                # Standard conformance mode: reject invalid code accepted by MSVC by default
+        /Zc:__cplusplus             # "__cplusplus" macro reports the real C++ standard used (always "199711L" otherwise)
+    >
 )
 
 # Compile needed definitions
