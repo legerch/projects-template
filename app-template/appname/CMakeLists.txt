@@ -1,21 +1,32 @@
 # CMakeLists file based on project template repository: https://github.com/legerch/projects-template
-## Template file version: 2026-12-01
+## Template file version: 2026-12-03
 
 cmake_minimum_required(VERSION 3.28)
 
 # Set project properties
+## Project main informations
 set(PRJ_COMPANY_ID          mycompanyid)
 set(PRJ_COMPANY_NAME        "My Company")
-set(PRJ_ID                  myappid)        # Only letters and digits allowed (no "-" or "_")
+set(PRJ_ID                  myappid)                # Only letters and digits allowed (no "-" or "_")
 set(PRJ_READABLE_NAME       "My Great App")
 set(PRJ_VERSION_SEMANTIC    0.0.1)
 set(PRJ_IS_LIBRARY          0)
 set(PRJ_DESCRIPTION         "Short description of what my application do.")
 set(PRJ_LICENSE             "MIT")
-set(PRJ_COPYRIGHT           "Copyright (c) 2025 ${PRJ_COMPANY_NAME} (${PRJ_LICENSE} License)")
+set(PRJ_COPYRIGHT_YEAR      2025)                   # Year of first publication (current year is automatically appended)
 set(PRJ_HOMEPAGE_URL        "https://github.com/")
 set(PRJ_ICON_NAME           "myiconname")
 
+## Project copyright informations: "YEAR" or "YEAR-CURRENTYEAR"
+string(TIMESTAMP PRJ_YEAR_CURRENT "%Y")
+if(PRJ_YEAR_CURRENT GREATER PRJ_COPYRIGHT_YEAR)
+    set(PRJ_COPYRIGHT_YEARS "${PRJ_COPYRIGHT_YEAR}-${PRJ_YEAR_CURRENT}")
+else()
+    set(PRJ_COPYRIGHT_YEARS "${PRJ_COPYRIGHT_YEAR}")
+endif()
+set(PRJ_COPYRIGHT "Copyright (c) ${PRJ_COPYRIGHT_YEARS} ${PRJ_COMPANY_NAME} (${PRJ_LICENSE} License)")
+
+## Project supported versions
 set(PROJECT_NAME ${PRJ_ID})
 set(PROJECT_VERSION_MIN_CPP 17)
 set(PROJECT_VERSION_MIN_MACOS "12.0")   # Minimum supported MacOS version, format "major.minor"
