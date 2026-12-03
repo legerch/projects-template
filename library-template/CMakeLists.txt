@@ -132,7 +132,7 @@ set(PROJECT_LINKING_LIB_PRIV    # Only used in sources (hidden from library user
 ## Set library files
 ### Public interface
 set(PROJECT_HEADERS_PUBLIC
-
+    libnametypes.h
 )
 
 ### Private
@@ -141,7 +141,7 @@ set(PROJECT_HEADERS_PRIVATE
 )
 
 set(PROJECT_SOURCES
-
+    libnametypes.cpp
 )
 
 set(PROJECT_RESSOURCES

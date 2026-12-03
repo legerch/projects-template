@@ -84,4 +84,4 @@ used as a base for many cross-platform projects (Windows, Linux, macOS).
 - Every `\param` must state its direction: `\param[in]`, `\param[out]` or `\param[in,out]`
   (a bare `\param` is not allowed).
 - Struct and enum members are always documented in the header, next to their
-  declaration (`/*!< ... */`).
+  declaration (`/**< ... */`).

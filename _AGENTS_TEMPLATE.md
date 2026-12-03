@@ -54,7 +54,7 @@
 - When rewriting an existing `///` method block, convert it to the `/*! ... */` format
   and list it in the dry-run.
 - Struct and enum members are always documented in the header, next to their
-  declaration (`/*!< ... */`), not in a separate `.cpp` block.
+  declaration (`/**< ... */`), not in a separate `.cpp` block.
 - Class members are documented the same way only when needed (unusual type such
   as `std::any`, access constraint, non-obvious usage...).
 

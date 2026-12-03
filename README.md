@@ -40,7 +40,9 @@ This is just a template folder, multiple files will have to be adjusted to the l
     - All **public APIs** files (only headers of public classes) will go inside this repository
     - `library_global.h.in`: Contains common libraries macros (version, export management, abstract compiler differences, etc...)
       - Choose the version for _C++ native_ or _C++ Qt based_ and rename it to `library_global.h.in`. The final header `library_global.h` will be generated automatically by **CMake** buildsystem.
+    - `libnametypes_qt.h` / `libnametypes_native.h`: Contains library public enums and methods (like `getLibraryVersion()`). Choose the version for _C++ native_ or _C++ Qt based_ and rename it.
   - `src/`: Contains all sources files (`.cpp`, `.mm`, etc...) and private headers library (`.hpp`, `.h`).
+    - `libnametypes_qt.cpp` / `libnametypes_native.cpp`: Implementation of the types header, choose the same version and rename it the same way
 - Documentation files:
   - `themes/`: Contains current Doxygen theme (current one is based on _[Doxygen Awesome CSS theme][repo-doxy-theme-awesome]_, more informations can be found in [this tutorial][tuto-doxygen])
   - `fragments`: Contains _Doxygen_ configuration to generate documentation

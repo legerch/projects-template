@@ -151,7 +151,7 @@ In order to easily check at compilation time library version (to manage compatib
 
 Since library header used during final application build could differ from the actual library version, it is recommended to use the method:
 ```cpp
-#include "libraryname/someheader.h"
+#include "libname/libnametypes.h"
 
 const auto libSemver = myns::getLibraryVersion(); // Example: "QVersionNumber" for Qt-based library, "std::string" for native one
 ```
