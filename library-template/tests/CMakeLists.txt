@@ -1,5 +1,5 @@
 # CMakeLists file based on project template repository: https://github.com/legerch/projects-template
-## Template file version: 2026-12-01
+## Template file version: 2026-12-03
 
 cmake_minimum_required(VERSION 3.28)
 
@@ -43,6 +43,9 @@ set(PROJECT_DIR_TESTS_EXTERNAL_RSC  "${CMAKE_CURRENT_SOURCE_DIR}/external-ressou
 ## Set tests compilation definitions
 set(PROJECT_DEFS_PRIV
     LIBRARYNAME_TESTS_DIR_EXTERNAL_RSC="${PROJECT_DIR_TESTS_EXTERNAL_RSC}"
+
+    ## Qt specific
+    "QT_NO_KEYWORDS"    # Use "Q_SIGNALS/Q_SLOTS/Q_EMIT" instead of "signals/slots/emit" macros (avoid conflicts with other libraries, public headers usable by any project)
 )
 
 ## Set library linking

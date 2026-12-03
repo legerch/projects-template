@@ -105,6 +105,9 @@ configure_file("${PROJECT_FILE_OS_METADATA_WINDOWS}.in" "${PROJECT_FILE_OS_METAD
 ## Set library compilation definitions
 set(PROJECT_DEFS_PRIV
     "LIBRARYNAME_LIBRARY_BUILD"
+
+    ## Qt specific
+    "QT_NO_KEYWORDS"    # Use "Q_SIGNALS/Q_SLOTS/Q_EMIT" instead of "signals/slots/emit" macros (avoid conflicts with other libraries, public headers usable by any project)
 )
 
 set(PROJECT_DEFS_PUB

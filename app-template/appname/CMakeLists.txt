@@ -99,6 +99,7 @@ configure_file("${PROJECT_FILE_GLOBAL}.in" "${PROJECT_FILE_GLOBAL}")
 ## Set application compilation definitions
 set(PROJECT_DEFS_PRIV
     "QT_MESSAGELOGCONTEXT"
+    "QT_NO_KEYWORDS"        # Use "Q_SIGNALS/Q_SLOTS/Q_EMIT" instead of "signals/slots/emit" macros (avoid conflicts with other libraries, public headers usable by any project)
 )
 
 ## Set library linking
