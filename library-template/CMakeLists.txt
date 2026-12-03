@@ -240,6 +240,10 @@ target_compile_options(${PROJECT_NAME} PRIVATE
 target_compile_definitions(${PROJECT_NAME} PUBLIC ${PROJECT_DEFS_PUB})
 target_compile_definitions(${PROJECT_NAME} PRIVATE ${PROJECT_DEFS_PRIV})
 
+## Metadata related
+### Windows: provide real binary file name (including debug postfix) to resource compiler
+target_compile_definitions(${PROJECT_NAME} PRIVATE "$<$<COMPILE_LANGUAGE:RC>:PRJ_FILE_NAME=\"$<TARGET_FILE_NAME:${PROJECT_NAME}>\">")
+
 # Specify include directories
 target_include_directories(${PROJECT_NAME}
     PUBLIC
