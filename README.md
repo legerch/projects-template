@@ -26,7 +26,7 @@ This is just a template folder, multiple files will have to be adjusted to the l
     - `windows/infos.rc.in`:
       - All fields will be generated automatically by _CMake_ in `windows/infos.rc` file.
 - Build files:
-  - `CMakelists.txt`: Allow to build the library with **CMake** build system
+  - `CMakeLists.txt`: Allow to build the library with **CMake** build system
     - Set project properties/informations
     - If not using _Qt framework_, simply remove all _Qt_ related lines
     - Set files and dependencies to use
@@ -46,9 +46,9 @@ This is just a template folder, multiple files will have to be adjusted to the l
   - `fragments`: Contains _Doxygen_ configuration to generate documentation
     - `Doxyfile-common.in`: Set properties that **public-api** and **private-api** documentations have in common.
     - `Doxyfile-internal.in`: Set files to include or exclude to build _private-api_ documentation.
-    - `Doxyfile-public-api.in`: Set files to include or exclude to build _public_-api_ documentation (so generally `include/` folder and source files of public classes).
+    - `Doxyfile-public-api.in`: Set files to include or exclude to build _public-api_ documentation (so generally `include/` folder and source files of public classes).
 - Test files:
-  - `CMakelists.txt`:
+  - `CMakeLists.txt`:
     - Set test application needed files
     - By default, _[Google Tests][repo-gtest]_ main function is used (`GTest::gtest_main`): enough when tested classes don't need a Qt application instance
     - If a Qt application instance is needed (`QTimer`, `QNetworkAccessManager`, signals waited with [_QSignalSpy_][qt-class-qsignalspy], etc...), use the custom main function instead:
@@ -57,13 +57,13 @@ This is just a template folder, multiple files will have to be adjusted to the l
       - Tests waiting for a signal must use `QSignalSpy::wait()` or `QTest::qWait()` (events are processed while waiting)
     - If library doesn't use _Qt framework_: simply remove all _Qt_ related lines and delete `main.cpp` file
   - `helpers/`: Contains classes that can be helpful during test execution
-    - Class `TestsRsc` is useful to manage external files: to compare an input and output files instead of harcoding those in test sources
+    - Class `TestsRsc` is useful to manage external files: to compare an input and output files instead of hardcoding those in test sources
   - `external-ressources`: Contains input/output test files, don't put headers or sources file in it, this is a ressource directory
 
 ## 1.2. Library helpers
 
 Those _helpers_ can also be useful when creating new C++ library:
-- [AbstractLogger][repo-helper-abstract-logger]: Abstract logger implementation example that allow to have a logging behaviour inside of a library without being tied to a specific logging library API, allowing application developpers to use **their** logging behaviour/dependencies.
+- [AbstractLogger][repo-helper-abstract-logger]: Abstract logger implementation example that allow to have a logging behaviour inside of a library without being tied to a specific logging library API, allowing application developers to use **their** logging behaviour/dependencies.
 - [Doxygen tutorial][tuto-doxygen]
 
 # 2. Application template
@@ -86,7 +86,7 @@ Application template is available at [application template][template-app] folder
   - **Windows:** (`windows/infos.rc.in`)
     - All fields will be generated automatically by _CMake_ in `windows/infos.rc` file.
     - Add application icon at `.ico` format in `assets/logos/`
-  - **Mac OS:** (`macos/Infos.plist.in`)
+  - **Mac OS:** (`macos/Info.plist.in`)
     - All fields should be generated automatically.
     - Some additional keys can be necessary depending on your application required features, refer to [official documentation][macos-metadata-doc] for more infos. Often used can be:
       - [NSLocalNetworkUsageDescription][macos-perm-network]
@@ -94,17 +94,17 @@ Application template is available at [application template][template-app] folder
       - [NSLocationUsageDescription][macos-perm-location]
     - Add application icon at `.icns` format in `assets/logos/`
 - Build files:
-  - `CMakelists.txt`: Allow to build the application with **CMake** build system
+  - `CMakeLists.txt`: Allow to build the application with **CMake** build system
     - Set project properties/informations (`PRJ_ID` is also used as **QML module URI** and **macOS bundle identifier**: only letters and digits are allowed, no `-` or `_`)
     - Specific to _Qt framework_:
       - If not using it, simply remove all _Qt_ related lines
-      - QML support is also set, disable it via option `APPNAME_USE_QML` if not using QML files
+      - QML support is also available, enable it via option `APPNAME_USE_QML` (disabled by default)
     - Set files and dependencies to use
 - Application files:
   - `base/appname_global.h.in`: Contains common application macros (version, name, abstract compiler differences, etc...)
     - Choose the version for _C++ native_ or _C++ Qt based_ and rename it to `appname_global.h.in`. The final header `appname_global.h` will be generated automatically by **CMake** buildsystem.
   - `main.cpp`:
-    - This file contains code for a **Qt Widget** and a **Qt QML** based application, choose the one to use and remove unnecessary (if _QML_ isn't use, remember to disable option `APPNAME_USE_QML` in the **CMake** file).
+    - This file contains code for a **Qt Widget** and a **Qt QML** based application, choose the one to use and remove unnecessary (if _QML_ is used, remember to enable option `APPNAME_USE_QML` in the **CMake** file).
 
 ## 2.2. Application helpers
 
@@ -113,7 +113,7 @@ Those _helpers_ can also be useful when creating new Qt/C++ application:
 - [ToolBoxQt][repo-toolboxqt]: Custom toolbox containing multiple classes that can be useful when using Qt framework
 - [Qt tutorial][tuto-qt]
 
-<!-- Links of this reposiory -->
+<!-- Links of this repository -->
 [template-app]: app-template/
 [template-lib]: library-template/
 
