@@ -109,6 +109,10 @@ Application template is available at [application template][template-app] folder
     - Choose the version for _C++ native_ or _C++ Qt based_ and rename it to `appname_global.h.in`. The final header `appname_global.h` will be generated automatically by **CMake** buildsystem.
   - `main.cpp`:
     - This file contains code for a **Qt Widget** and a **Qt QML** based application, choose the one to use and remove unnecessary (if _QML_ is used, remember to enable option `APPNAME_USE_QML` in the **CMake** file).
+  - `i18n/`: Contains translations source files (`appname_<language>.ts`, one per language), to edit with _Qt Linguist_
+    - Translated languages are set in `appname/CMakeLists.txt` (`PROJECT_TRANSLATIONS_LANGUAGES`), source language is english (all displayed strings must use `tr()` in C++ and `qsTr()` in QML)
+    - `.ts` files are only updated on explicit call (target `<PRJ_ID>_lupdate`), compiled translations (`.qm`) are generated during build (only when `.ts` files are modified) and embedded into application ressources
+    - Application and _Qt_ translations are loaded in `main.cpp` according to system language
 
 ## 2.2. Application helpers
 

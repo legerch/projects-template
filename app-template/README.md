@@ -19,6 +19,7 @@
 - [3. How to build](#3-how-to-build)
   - [3.1. CMake Usage](#31-cmake-usage)
   - [3.2. CMake options](#32-cmake-options)
+  - [3.3. Translations](#33-translations)
 - [4. How to use](#4-how-to-use)
   - [4.1. Usage](#41-usage)
   - [4.2. Application version](#42-application-version)
@@ -72,6 +73,18 @@ Application executable (and its dependencies) will be available in `build/bin/` 
 
 This application provide some **CMake** build options:
 - _add here your custom CMake applicaion options, for each, add: the name, the default value, when to use and what consequences_
+
+## 3.3. Translations
+
+Application translations source files (`.ts`) are available in `appname/i18n/` folder, they are compiled during build (only when modified) and embedded into application. Application language is chosen at startup according to system language (english is used if language isn't supported).
+
+To update translations files with new strings from sources (existing translations are kept):
+```shell
+cmake --build build --target myappid_lupdate
+```
+Then open updated `.ts` files with _Qt Linguist_ to translate new strings.
+
+To add a new language, add it to `PROJECT_TRANSLATIONS_LANGUAGES` list in `appname/CMakeLists.txt`, then run command above: associated `.ts` file will be created.
 
 # 4. How to use
 ## 4.1. Usage

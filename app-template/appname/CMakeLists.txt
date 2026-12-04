@@ -245,6 +245,47 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${PROJECT_DIR_GENERATED}    # Generated files (example: "base/appname_global.h")
 )
 
+# Manage translations
+## Translated languages (source language is english): one ".ts" file per language in "i18n/" folder, named "appname_<language>.ts"
+set(PROJECT_TRANSLATIONS_LANGUAGES
+    fr
+)
+list(TRANSFORM PROJECT_TRANSLATIONS_LANGUAGES REPLACE "(.+)" "${PROJECT_DIR_ROOT}/i18n/appname_\\1.ts" OUTPUT_VARIABLE PROJECT_TRANSLATIONS_TS)
+
+## Load tools used to manage translations
+### ".ts" files are updated from sources (existing translations are kept) only on explicit call: "cmake --build build --target <PRJ_ID>_lupdate"
+### ".qm" files are generated during build (only when ".ts" files are modified) and embedded into application ressources (prefix ":/i18n")
+find_package(Qt${QT_VERSION_MAJOR} ${PROJECT_VERSION_MIN_QT} COMPONENTS LinguistTools REQUIRED)
+
+if(QT_VERSION_MAJOR GREATER_EQUAL 6)
+    qt_add_translations(${PROJECT_NAME}
+        TS_FILES        ${PROJECT_TRANSLATIONS_TS}
+        RESOURCE_PREFIX "/i18n"
+    )
+
+else()
+    ### Qt5: no all-in-one function, ".qm" files are generated then embedded via a generated ressources file
+    qt5_add_translation(PROJECT_TRANSLATIONS_QM ${PROJECT_TRANSLATIONS_TS})
+
+    set(PROJECT_TRANSLATIONS_QRC "${PROJECT_DIR_GENERATED}/i18n.qrc")
+    set(_qrc_content "<RCC>\n    <qresource prefix=\"/i18n\">\n")
+    foreach(_qm_file IN LISTS PROJECT_TRANSLATIONS_QM)
+        get_filename_component(_qm_name "${_qm_file}" NAME)
+        string(APPEND _qrc_content "        <file alias=\"${_qm_name}\">${_qm_file}</file>\n")
+    endforeach()
+    string(APPEND _qrc_content "    </qresource>\n</RCC>\n")
+    file(WRITE "${PROJECT_TRANSLATIONS_QRC}" "${_qrc_content}")
+
+    target_sources(${PROJECT_NAME} PRIVATE ${PROJECT_TRANSLATIONS_QM} ${PROJECT_TRANSLATIONS_QRC})
+
+    ### Qt5: same target name than Qt6 to update ".ts" files
+    add_custom_target(${PROJECT_NAME}_lupdate
+        COMMAND Qt5::lupdate "${PROJECT_DIR_ROOT}" -ts ${PROJECT_TRANSLATIONS_TS}
+        WORKING_DIRECTORY "${PROJECT_DIR_ROOT}"
+        VERBATIM
+    )
+endif()
+
 # Set properties of application
 set_target_properties(${PROJECT_NAME} PROPERTIES
     MACOSX_BUNDLE               TRUE

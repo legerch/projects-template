@@ -20,11 +20,11 @@ void MenuBar::initMenus()
 void MenuBar::initMenuHelp()
 {
     /* Create "about" menu */
-    QMenu *menu = new QMenu("Help", this);
+    QMenu *menu = new QMenu(tr("Help"), this);
 
     /* Create all "about" actions */
-    QAction *aboutApp = menu->addAction("About");
-    QAction *aboutQt = menu->addAction("About Qt");
+    QAction *aboutApp = menu->addAction(tr("About"));
+    QAction *aboutQt = menu->addAction(tr("About Qt"));
 
     /* Associate actions to slots */
     QObject::connect(aboutApp, &QAction::triggered, this, &MenuBar::showHelpAbout);
@@ -42,7 +42,7 @@ void MenuBar::showHelpAbout()
 
     /* Set informations */
     // Set app main informations
-    dialogAbout->addSectionAbout("This application allow to perform great tasks :)",
+    dialogAbout->addSectionAbout(tr("This application allow to perform great tasks :)"),
         tbq::RichLink(QUrl("https://github.com/legerch/MyApp")),
         tbq::RichLink(QUrl("https://github.com/legerch/MyApp/issues"))
     );
