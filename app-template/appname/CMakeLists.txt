@@ -132,7 +132,7 @@ set(PROJECT_RESSOURCES
 )
 
 set(PROJECT_UI_QML
-
+    Main.qml
 )
 
 ### Manage QML files according to Qt version
