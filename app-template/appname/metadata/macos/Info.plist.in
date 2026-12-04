@@ -8,6 +8,8 @@
     <string>APPL</string>
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
+    <key>CFBundleAllowMixedLocalizations</key>
+    <true/>
 
     <key>CFBundleIdentifier</key>
     <string>com.@PRJ_COMPANY_ID@.@PRJ_ID@</string>
@@ -32,5 +34,7 @@
 
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
+    <key>NSSupportsAutomaticGraphicsSwitching</key>
+    <true/>
 </dict>
 </plist>
