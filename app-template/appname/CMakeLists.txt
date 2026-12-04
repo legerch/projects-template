@@ -248,6 +248,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 # Manage translations
 ## Translated languages (source language is english): one ".ts" file per language in "i18n/" folder, named "appname_<language>.ts"
 set(PROJECT_TRANSLATIONS_LANGUAGES
+    en      # Its translation file is empty but needed to select english when user prefers it over other supported languages (source strings will be used)
     fr
 )
 list(TRANSFORM PROJECT_TRANSLATIONS_LANGUAGES REPLACE "(.+)" "${PROJECT_DIR_ROOT}/i18n/appname_\\1.ts" OUTPUT_VARIABLE PROJECT_TRANSLATIONS_TS)
