@@ -29,14 +29,10 @@ set(PRJ_COPYRIGHT "Copyright (c) ${PRJ_COPYRIGHT_YEARS} ${PRJ_COMPANY_NAME} (${P
 ## Project supported versions
 set(PROJECT_NAME ${PRJ_ID})
 set(PROJECT_VERSION_MIN_CPP 17)
-set(PROJECT_VERSION_MIN_MACOS "12.0")   # Minimum supported MacOS version, format "major.minor"
 set(PROJECT_VERSION_MIN_QT5 "5.15")     # Minimum supported Qt5 version
 set(PROJECT_VERSION_MIN_QT6 "6.8")      # Minimum supported Qt6 version
 
 # Set project configuration
-## MacOS: minimum supported version
-set(CMAKE_OSX_DEPLOYMENT_TARGET "${PROJECT_VERSION_MIN_MACOS}" CACHE STRING "Minimum MacOS version to target")
-
 ## Generic properties
 project(${PROJECT_NAME}
     LANGUAGES       CXX

@@ -61,7 +61,12 @@ Below, list of required dependencies:
 # 3. How to build
 ## 3.1. CMake Usage
 
-This application use **CMake** as build-system, so simply run the `CMakeLists.txt` file to build the application.
+This application use **CMake** as build-system, build it from repository root folder:
+```shell
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+```
+Application executable (and its dependencies) will be available in `build/bin/` folder.
 
 ## 3.2. CMake options
 

@@ -95,8 +95,10 @@ Application template is available at [application template][template-app] folder
       - [NSBonjourServices][macos-perm-bonjour]
       - [NSLocationUsageDescription][macos-perm-location]
     - Add application icon at `.icns` format in `assets/logos/`
+- Root files:
+  - `CMakeLists.txt`: Root **CMake** file of the application project, it manages settings shared by the application and all its dependencies and adds them via `add_subdirectory()`
 - Build files:
-  - `CMakeLists.txt`: Allow to build the application with **CMake** build system
+  - `appname/CMakeLists.txt`: Allow to build the application with **CMake** build system
     - Set project properties/informations (`PRJ_ID` is also used as **QML module URI** and **macOS bundle identifier**: only letters and digits are allowed, no `-` or `_`)
     - Specific to _Qt framework_:
       - If not using it, simply remove all _Qt_ related lines
