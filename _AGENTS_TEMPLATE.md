@@ -29,7 +29,19 @@
   `git stash`, `git reset`, `git push`, tags, etc.
 - Do not stage files (`git add`) unless explicitly asked.
 
-## 3. Coding style
+## 3. Verifying changes
+
+- After a change, build the project and run the unit tests (when available) before
+  reporting the change as done.
+- Build in a dedicated build directory (e.g. `build/`), never write generated files
+  inside source folders.
+- On Windows with MSVC, set `VSLANG=1033` so that compiler messages are in English.
+- When a change impacts several configurations (Qt5/Qt6, shared/static library, etc.),
+  build each configuration available locally.
+- State clearly what could not be verified (missing dependency, other platform, etc.)
+  and report failures with their output, never hide them.
+
+## 4. Coding style
 
 - Always use braces for `if`, `else`, `for`, `while` and `do` bodies, even when the
   body is a single statement (one-line statements have caused too many bugs).
@@ -58,7 +70,7 @@
 - Class members are documented the same way only when needed (unusual type such
   as `std::any`, access constraint, non-obvious usage...).
 
-## 4. Thread-safety documentation
+## 5. Thread-safety documentation
 
 - Every public class must state its thread-safety in its class documentation
   block, with a `\note` (e.g. "This class is thread-safe.").
