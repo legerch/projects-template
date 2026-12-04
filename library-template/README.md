@@ -73,20 +73,20 @@ Below, list of required dependencies:
 This library can be retrieved by two ways:
 - **As an embedded library**: library is put in a subdirectory of your project (like a _git submodule_ for example). In the **root** CMakeLists, add instructions :
 ```cmake
-add_subdirectory(mylibrary) # Or if library is put in a folder "dependencies" : add_subdirectory(dependencies/mylibrary)
+add_subdirectory(mylibraryid) # Or if library is put in a folder "dependencies" : add_subdirectory(dependencies/mylibraryid)
 ```
 
 - **As an installed library**: library has been installed (see [install library][anchor-cmake-install] section). In the **application/library** CMakeLists, add instructions (`<install-dir>` must be part of `CMAKE_PREFIX_PATH`) :
 ```cmake
-find_package(mylibrary REQUIRED)
+find_package(mylibraryid REQUIRED)
 ```
 
 ### 3.1.2. Link library
 
-Whatever the way used to retrieve the library, its target is named `mylibrary::mylibrary`. In the **application/library** CMakeLists, add instructions :
+Whatever the way used to retrieve the library, its target is named `mylibraryid::mylibraryid`. In the **application/library** CMakeLists, add instructions :
 ```cmake
 # Link needed libraries
-target_link_libraries(${PROJECT_NAME} PRIVATE mylibrary::mylibrary)
+target_link_libraries(${PROJECT_NAME} PRIVATE mylibraryid::mylibraryid)
 ```
 
 ### 3.1.3. Install library
@@ -103,9 +103,12 @@ cmake --install build --config Release --prefix <install-dir>
 
 Installed files are:
 - `<install-dir>/bin/`: Shared library (Windows `.dll`)
-- `<install-dir>/lib/`: Shared library (Linux `.so`, macOS `.dylib`) and import library (Windows `.lib`)
-- `<install-dir>/include/mylibrary/`: Public headers
-- `<install-dir>/lib/cmake/mylibrary/`: CMake package files, used by `find_package()`
+- `<install-dir>/lib/`: Shared library (Linux `.so`, macOS `.dylib`), import library (Windows `.lib`) or static library (`.a`, Windows `.lib`)
+- `<install-dir>/include/mylibraryid/`: Public headers
+- `<install-dir>/lib/cmake/mylibraryid/`: CMake package files, used by `find_package()`
+
+> [!NOTE]
+> _Debug_ binaries use a `d` suffix (example: `mylibraryidd.dll`), so _Debug_ and _Release_ versions can be installed in the same directory (same convention than _Qt_).
 
 ## 3.2. CMake options
 
@@ -151,7 +154,7 @@ In order to easily check at compilation time library version (to manage compatib
 
 Since library header used during final application build could differ from the actual library version, it is recommended to use the method:
 ```cpp
-#include "libname/libnametypes.h"
+#include "mylibraryid/libnametypes.h"
 
 const auto libSemver = myns::getLibraryVersion(); // Example: "QVersionNumber" for Qt-based library, "std::string" for native one
 ```

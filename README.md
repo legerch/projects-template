@@ -36,7 +36,7 @@ This is just a template folder, multiple files will have to be adjusted to the l
     - **Private** dependencies (set in `PROJECT_LINKING_LIB_PRIV`) must be added **manually** in the _static library_ block (only imported targets, system libraries names don't need anything)
 - Library files:
   - `include/libname/`:
-    - Rename it to the library name, this is the name that will be used when someone will include one of the headers
+    - Rename it to the exact value of `PRJ_ID` (set in `CMakeLists.txt`, used by **CMake** to find public headers), this is the name that will be used when someone will include one of the headers (example: `#include "mylibraryid/libnametypes.h"`)
     - All **public APIs** files (only headers of public classes) will go inside this repository
     - `library_global.h.in`: Contains common libraries macros (version, export management, abstract compiler differences, etc...)
       - Choose the version for _C++ native_ or _C++ Qt based_ and rename it to `library_global.h.in`. The final header `library_global.h` will be generated automatically by **CMake** buildsystem.
@@ -70,7 +70,7 @@ Those _helpers_ can also be useful when creating new C++ library:
 
 # 2. Application template
 
-Application template is available at [application template][template-app] folder and provide support for _C++ Qt based_ applications.  
+Application template is available at [application template][template-app] folder and is designed for _C++ Qt based_ applications (_C++ native_ applications are also possible by removing _Qt_ related parts).  
 
 ## 2.1. What to set
 
