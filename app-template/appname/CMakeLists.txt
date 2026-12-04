@@ -30,6 +30,8 @@ set(PRJ_COPYRIGHT "Copyright (c) ${PRJ_COPYRIGHT_YEARS} ${PRJ_COMPANY_NAME} (${P
 set(PROJECT_NAME ${PRJ_ID})
 set(PROJECT_VERSION_MIN_CPP 17)
 set(PROJECT_VERSION_MIN_MACOS "12.0")   # Minimum supported MacOS version, format "major.minor"
+set(PROJECT_VERSION_MIN_QT5 "5.15")     # Minimum supported Qt5 version
+set(PROJECT_VERSION_MIN_QT6 "6.8")      # Minimum supported Qt6 version
 
 # Set project configuration
 ## MacOS: minimum supported version
@@ -66,11 +68,13 @@ set(PROJECT_QT_COMPONENTS
     Core
 )
 
-find_package(Qt${QT_VERSION_MAJOR} COMPONENTS ${PROJECT_QT_COMPONENTS} REQUIRED)
+set(PROJECT_VERSION_MIN_QT ${PROJECT_VERSION_MIN_QT${QT_VERSION_MAJOR}})
+find_package(Qt${QT_VERSION_MAJOR} ${PROJECT_VERSION_MIN_QT} COMPONENTS ${PROJECT_QT_COMPONENTS} REQUIRED)
+
 list(TRANSFORM PROJECT_QT_COMPONENTS PREPEND "Qt${QT_VERSION_MAJOR}::" OUTPUT_VARIABLE PROJECT_QT_PACKAGES)
 
 if(QT_VERSION_MAJOR GREATER_EQUAL 6)
-    qt_standard_project_setup(REQUIRES 6.8)
+    qt_standard_project_setup(REQUIRES ${PROJECT_VERSION_MIN_QT6})
 endif()
 
 ## Other library packages

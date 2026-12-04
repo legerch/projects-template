@@ -29,6 +29,8 @@ set(PRJ_COPYRIGHT "Copyright (c) ${PRJ_COPYRIGHT_YEARS} ${PRJ_COMPANY_NAME} (${P
 set(PROJECT_NAME ${PRJ_ID})
 set(PROJECT_VERSION_MIN_CPP 17)
 set(PROJECT_VERSION_MIN_MACOS "12.0")   # Minimum supported MacOS version, format "major.minor"
+set(PROJECT_VERSION_MIN_QT5 "5.15")     # Minimum supported Qt5 version (if using Qt framework)
+set(PROJECT_VERSION_MIN_QT6 "6.0")      # Minimum supported Qt6 version (if using Qt framework)
 
 # Set project configuration
 ## MacOS: minimum supported version
@@ -167,7 +169,8 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
 endif()
 
 # Finalize Qt packages managements
-find_package(Qt${QT_VERSION_MAJOR} COMPONENTS ${PROJECT_QT_COMPONENTS} REQUIRED)
+set(PROJECT_VERSION_MIN_QT ${PROJECT_VERSION_MIN_QT${QT_VERSION_MAJOR}})
+find_package(Qt${QT_VERSION_MAJOR} ${PROJECT_VERSION_MIN_QT} COMPONENTS ${PROJECT_QT_COMPONENTS} REQUIRED)
 
 list(TRANSFORM PROJECT_QT_COMPONENTS PREPEND "Qt${QT_VERSION_MAJOR}::" OUTPUT_VARIABLE PROJECT_QT_PACKAGES)
 set(PROJECT_LINKING_LIB_PUB ${PROJECT_LINKING_LIB_PUB} ${PROJECT_QT_PACKAGES})
