@@ -1,5 +1,5 @@
 # CMakeLists file based on project template repository: https://github.com/legerch/projects-template
-## Template file version: 2026-12-03
+## Template file version: 2026-12-04
 
 cmake_minimum_required(VERSION 3.28)
 
@@ -207,30 +207,31 @@ target_link_libraries(${PROJECT_NAME} PRIVATE ${PROJECT_LINKING_LIB})
 target_compile_options(${PROJECT_NAME} PRIVATE
     ## GCC
     $<$<CXX_COMPILER_ID:GNU>:
-        -Wall                       # Enable most common warnings
-        -Wextra                     # Enable additional warnings (unused parameters, etc...)
-        -Werror=return-type         # Missing "return" in a non-void function is an error (undefined behaviour otherwise)
-        -Wshadow                    # Warn when a variable hides another one (local, member, global)
-        -Wlogical-op                # Warn about suspicious logical operations (like "a == 1 && a == 1")
-        -Wduplicated-cond           # Warn about same condition used multiple times in an "if/else if" chain
-        -Wduplicated-branches       # Warn when "if" and "else" branches are identical
+        -Wall                           # Enable most common warnings
+        -Wextra                         # Enable additional warnings (unused parameters, etc...)
+        -Werror=return-type             # Missing "return" in a non-void function is an error (undefined behaviour otherwise)
+        -Wshadow                        # Warn when a variable hides another one (local, member, global)
+        -Wlogical-op                    # Warn about suspicious logical operations (like "a == 1 && a == 1")
+        -Wduplicated-cond               # Warn about same condition used multiple times in an "if/else if" chain
+        -Wduplicated-branches           # Warn when "if" and "else" branches are identical
     >
 
     ## Clang/AppleClang
     $<$<CXX_COMPILER_ID:Clang,AppleClang>:
-        -Wall                       # Enable most common warnings
-        -Wextra                     # Enable additional warnings (unused parameters, etc...)
-        -Werror=return-type         # Missing "return" in a non-void function is an error (undefined behaviour otherwise)
-        -Wshadow                    # Warn when a variable hides another one (local, member, global)
+        -Wall                           # Enable most common warnings
+        -Wextra                         # Enable additional warnings (unused parameters, etc...)
+        -Werror=return-type             # Missing "return" in a non-void function is an error (undefined behaviour otherwise)
+        -Wshadow                        # Warn when a variable hides another one (local, member, global)
+        -Werror=unguarded-availability  # Using an API newer than deployment target check is an error (crash on older systems otherwise)
     >
 
     ## MSVC
     $<$<CXX_COMPILER_ID:MSVC>:
-        /W4                         # High warning level (equivalent of "-Wall -Wextra")
-        /we4715                     # C4715 warning "not all control paths return a value" is an error (same as "-Werror=return-type")
-        /wd4251                     # Disable C4251 warning: "class needs to have dll-interface" (noise when exported classes use STL/Qt members)
-        /permissive-                # Standard conformance mode: reject invalid code accepted by MSVC by default
-        /Zc:__cplusplus             # "__cplusplus" macro reports the real C++ standard used (always "199711L" otherwise)
+        /W4                             # High warning level (equivalent of "-Wall -Wextra")
+        /we4715                         # C4715 warning "not all control paths return a value" is an error (same as "-Werror=return-type")
+        /wd4251                         # Disable C4251 warning: "class needs to have dll-interface" (noise when exported classes use STL/Qt members)
+        /permissive-                    # Standard conformance mode: reject invalid code accepted by MSVC by default
+        /Zc:__cplusplus                 # "__cplusplus" macro reports the real C++ standard used (always "199711L" otherwise)
     >
 )
 
