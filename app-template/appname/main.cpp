@@ -6,6 +6,7 @@
 #endif
 
 #include <QApplication>
+#include <QIcon>
 #include <QStyleHints>
 #include <QStandardPaths>
 
@@ -65,13 +66,16 @@ int main(int argc, char *argv[])
 #if APPNAME_USE_QML
     /* Load engine */
     QQmlApplicationEngine engine;
+    /* Exit application if main QML file can't be loaded (process would keep running without any window otherwise) */
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
-    QObject::connect(
-        &engine,
-        &QQmlApplicationEngine::objectCreationFailed,
-        &app,
-        []() { QCoreApplication::exit(-1); },
-        Qt::QueuedConnection);
+    QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [](){
+        QCoreApplication::exit(-1);
+    }, Qt::QueuedConnection);
+#else
+    QObject::connect(&engine, &QQmlApplicationEngine::objectCreated, &app, [](QObject *obj, const QUrl &){
+        if(!obj){
+            QCoreApplication::exit(-1);
+        }}, Qt::QueuedConnection);
 #endif
 
     /* Set context properties */
