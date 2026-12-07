@@ -78,7 +78,7 @@ add_subdirectory(mylibraryid) # Or if library is put in a folder "dependencies" 
 
 - **As an installed library**: library has been installed (see [install library][anchor-cmake-install] section). In the **application/library** CMakeLists, add instructions (`<install-dir>` must be part of `CMAKE_PREFIX_PATH`) :
 ```cmake
-find_package(mylibraryid REQUIRED)
+find_package(mylibraryid)
 ```
 
 ### 3.1.2. Link library
