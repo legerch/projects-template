@@ -86,6 +86,10 @@ Then open updated `.ts` files with _Qt Linguist_ to translate new strings.
 
 To add a new language, add it to `PROJECT_TRANSLATIONS_LANGUAGES` list in `appname/CMakeLists.txt`, then run command above: associated `.ts` file will be created.
 
+> [!NOTE]
+> With **Qt5**, this command must be run before building the application: build fails otherwise (`.ts` file missing).  
+> With **Qt6**, `.ts` file is automatically created during build if missing.
+
 # 4. How to use
 ## 4.1. Usage
 
