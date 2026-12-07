@@ -185,5 +185,8 @@ int main(int argc, char *argv[])
 #endif
 
     /* Start the application */
-    return app.exec();
+    const int exitCode = app.exec();
+    qInfo("Application %s is stopped [exit code: %d]", APPNAME_INFO_NAME, exitCode);
+
+    return exitCode;
 }
