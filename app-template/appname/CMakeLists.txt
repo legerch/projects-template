@@ -275,7 +275,7 @@ else()
         string(APPEND _qrc_content "        <file alias=\"${_qm_name}\">${_qm_file}</file>\n")
     endforeach()
     string(APPEND _qrc_content "    </qresource>\n</RCC>\n")
-    file(WRITE "${PROJECT_TRANSLATIONS_QRC}" "${_qrc_content}")
+    file(CONFIGURE OUTPUT "${PROJECT_TRANSLATIONS_QRC}" CONTENT "${_qrc_content}" @ONLY)    # Only written when content changes (avoid useless rebuilds)
 
     target_sources(${PROJECT_NAME} PRIVATE ${PROJECT_TRANSLATIONS_QM} ${PROJECT_TRANSLATIONS_QRC})
 
