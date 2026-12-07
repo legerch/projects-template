@@ -1,11 +1,11 @@
 # CMakeLists file based on project template repository: https://github.com/legerch/projects-template
-## Template file version: 2026-12-04
+## Template file version: 2026-12-07
 
 cmake_minimum_required(VERSION 3.28)
 
 # Set project properties
 ## Project main informations
-set(PRJ_COMPANY_ID          mycompanyid)
+set(PRJ_COMPANY_ID          mycompanyid)            # Only letters and digits allowed (no "-" or "_")
 set(PRJ_COMPANY_NAME        "My Company")
 set(PRJ_ID                  mylibraryid)            # Only letters and digits allowed (no "-" or "_")
 set(PRJ_READABLE_NAME       "My Great Library")

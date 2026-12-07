@@ -150,8 +150,8 @@ static void loadQmlMain(QQmlApplicationEngine &engine)
 int main(int argc, char *argv[])
 {
     /* Set basic application properties */
-    QCoreApplication::setOrganizationName(APPNAME_INFO_COMPANY);
-    QCoreApplication::setApplicationName(APPNAME_INFO_NAME);
+    QCoreApplication::setOrganizationName(APPNAME_INFO_COMPANY_ID);
+    QCoreApplication::setApplicationName(APPNAME_INFO_ID);
     QCoreApplication::setApplicationVersion(APPNAME_VERSION_STR);
 
     /* Initialize logs */
@@ -166,6 +166,7 @@ int main(int argc, char *argv[])
 #endif
 
     /* Configure application */
+    app.setApplicationDisplayName(APPNAME_INFO_NAME);
     app.setWindowIcon(QIcon(":/logo/main"));
     configureTranslations(app);
     configureTheme(app);
