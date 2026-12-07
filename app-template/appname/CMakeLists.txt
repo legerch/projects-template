@@ -116,11 +116,13 @@ set(PROJECT_LINKING_LIB
 
 ## Set application files
 set(PROJECT_HEADERS
-
+    base/apppaths.h
 )
 
 set(PROJECT_SOURCES
     main.cpp
+
+    base/apppaths.cpp
 )
 
 set(PROJECT_UI_WIDGETS

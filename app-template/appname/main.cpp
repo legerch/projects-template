@@ -10,10 +10,11 @@
 #include <QLibraryInfo>
 #include <QLocale>
 #include <QStyleHints>
-#include <QStandardPaths>
 #include <QTranslator>
 
 #include "base/appname_global.h"
+#include "base/apppaths.h"
+
 #include "qlogger/qloggerfactory.h"
 
 /*****************************/
@@ -21,7 +22,6 @@
 /*****************************/
 #define QML_MODULE_URI          APPNAME_INFO_ID
 
-#define APP_LOG_FILE            "logs/log.txt"      // Relative to application writable data folder
 #define APP_LOG_NB_FILES        3
 #define APP_LOG_SIZE            (1024 * 1024 * 5)   // Equals 5 megabytes (Mb)
 #define APP_LOG_ENABLE_CONSOLE  true
@@ -41,8 +41,7 @@
  */
 static void configureLogs()
 {
-    const QString logFile = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/" + APP_LOG_FILE;
-    QLogger::QLoggerFactory::instance().initLoggerRotating(QFileInfo(logFile), APP_LOG_NB_FILES, APP_LOG_SIZE, APP_LOG_ENABLE_CONSOLE);
+    QLogger::QLoggerFactory::instance().initLoggerRotating(QFileInfo(AppPaths::fileLog()), APP_LOG_NB_FILES, APP_LOG_SIZE, APP_LOG_ENABLE_CONSOLE);
 }
 
 /*!
