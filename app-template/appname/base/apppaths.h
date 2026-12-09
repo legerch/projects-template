@@ -6,7 +6,7 @@
 /*!
  * \brief Centralize all paths used by application
  * \details
- * Paths are built from application writable data folder, which depends on OS
+ * Application files paths (logs, settings, etc...) are built from application writable data folder, which depends on OS
  * (managed by Qt via \c QStandardPaths), for example:
  * - Windows: <tt>%LOCALAPPDATA%/<company-id>/<app-id></tt>
  * - MacOS: <tt>~/Library/Application Support/<company-id>/<app-id></tt>
@@ -26,6 +26,9 @@ namespace AppPaths
 
     QString dirLogs();
     QString fileLog();
+
+    QString dirTranslationsApp();
+    QString dirTranslationsQt();
 }
 
 #endif // APPPATHS_H

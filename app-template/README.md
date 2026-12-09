@@ -76,12 +76,17 @@ This application provide some **CMake** build options:
 
 ## 3.3. Translations
 
-Application translations source files (`.ts`) are available in `appname/i18n/` folder, they are compiled during build (only when modified) and embedded into application. Application language is chosen at startup according to system language (english is used if language isn't supported).
+Application translations source files (`.ts`, named `<PRJ_ID>_<language>.ts`) are available in `appname/i18n/` folder, they are compiled during build (only when modified) and embedded into application. Application language is chosen at startup according to system language (english is used if language isn't supported).
 
 To update translations files with new strings from sources (existing translations are kept):
 ```shell
 cmake --build build --target myappid_lupdate
 ```
+
+> [!TIP]
+> From **Qt Creator**, no need to know the build folder: open the _Locator_ (`Ctrl+K`), type `cm myappid_lupdate` (or simply `cm lupdate`) then press `Enter`.  
+> _Qt Linguist_ is available in Qt installation folder: `<qt-install>/<qt-version>/<compiler>/bin/linguist` (no shortcut is created by Qt installer).
+
 Then open updated `.ts` files with _Qt Linguist_ to translate new strings.
 
 To add a new language, add it to `PROJECT_TRANSLATIONS_LANGUAGES` list in `appname/CMakeLists.txt`, then run command above: associated `.ts` file will be created.

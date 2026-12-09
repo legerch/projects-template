@@ -7,7 +7,6 @@
 
 #include <QApplication>
 #include <QIcon>
-#include <QLibraryInfo>
 #include <QLocale>
 #include <QStyleHints>
 #include <QTranslator>
@@ -25,9 +24,6 @@
 #define APP_LOG_NB_FILES        3
 #define APP_LOG_SIZE            (1024 * 1024 * 5)   // Equals 5 megabytes (Mb)
 #define APP_LOG_ENABLE_CONSOLE  true
-
-#define APP_TRANSLATIONS_NAME   "appname"           // Base name of ".qm" files ("appname_<language>.qm")
-#define APP_TRANSLATIONS_PATH   ":/i18n"            // Embedded by CMake into application ressources
 
 /*****************************/
 /* Local methods             */
@@ -75,15 +71,10 @@ static void installTranslator(QCoreApplication &app, const QString &fileName, co
 static void configureTranslations(QCoreApplication &app)
 {
     /* Qt translations: standard dialogs and widgets of all used Qt modules ("Cancel", "Yes", etc...) */
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
-    const QString pathTranslationsQt = QLibraryInfo::path(QLibraryInfo::TranslationsPath);
-#else
-    const QString pathTranslationsQt = QLibraryInfo::location(QLibraryInfo::TranslationsPath);
-#endif
-    installTranslator(app, "qt", pathTranslationsQt);
+    installTranslator(app, "qt", AppPaths::dirTranslationsQt());
 
     /* Application translations */
-    installTranslator(app, APP_TRANSLATIONS_NAME, APP_TRANSLATIONS_PATH);
+    installTranslator(app, APPNAME_INFO_ID, AppPaths::dirTranslationsApp());
 }
 
 /*!

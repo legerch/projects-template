@@ -1,6 +1,7 @@
 #include "apppaths.h"
 
 #include <QDir>
+#include <QLibraryInfo>
 #include <QStandardPaths>
 
 /*!
@@ -36,4 +37,32 @@ QString AppPaths::dirLogs()
 QString AppPaths::fileLog()
 {
     return QDir(dirLogs()).filePath("log.txt");
+}
+
+/*!
+ * \brief Get folder containing application translation files
+ *
+ * \return
+ * Returns ressources path of application translations folder.
+ */
+QString AppPaths::dirTranslationsApp()
+{
+    return APPNAME_TRANSLATIONS_PATH;   // Set by CMake
+}
+
+/*!
+ * \brief Get folder containing Qt translation files
+ * \details
+ * Used for Qt standard dialogs and widgets ("Cancel", "Yes", etc...).
+ *
+ * \return
+ * Returns absolute path of Qt translations folder.
+ */
+QString AppPaths::dirTranslationsQt()
+{
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    return QLibraryInfo::path(QLibraryInfo::TranslationsPath);
+#else
+    return QLibraryInfo::location(QLibraryInfo::TranslationsPath);
+#endif
 }
