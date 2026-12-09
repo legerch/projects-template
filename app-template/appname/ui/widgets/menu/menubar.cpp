@@ -1,10 +1,15 @@
 #include "menubar.h"
 
+#include "base/apppaths.h"
+
 #include "qlogger/qloggerfactory.h"
 #include "toolboxqt/widgets/dialogabout.h"
 
+#include <QDesktopServices>
+#include <QDir>
 #include <QLibraryInfo>
 #include <QMessageBox>
+#include <QUrl>
 
 MenuBar::MenuBar(QWidget *parent)
     : QMenuBar(parent)
@@ -14,7 +19,29 @@ MenuBar::MenuBar(QWidget *parent)
 
 void MenuBar::initMenus()
 {
+    initMenuOpen();
     initMenuHelp();
+}
+
+void MenuBar::initMenuOpen()
+{
+    /* Create "open" menu */
+    QMenu *menu = new QMenu(tr("Open"), this);
+
+    /* Create all "open" actions */
+    QAction *openDirData = menu->addAction(tr("Data directory"));
+    QAction *openDirLogs = menu->addAction(tr("Logs directory"));
+
+    /* Associate actions to slots */
+    QObject::connect(openDirData, &QAction::triggered, this, [this](){
+        openDirectory(AppPaths::dirAppData());
+    });
+    QObject::connect(openDirLogs, &QAction::triggered, this, [this](){
+        openDirectory(AppPaths::dirLogs());
+    });
+
+    /* Add menu to bar */
+    addMenu(menu);
 }
 
 void MenuBar::initMenuHelp()
@@ -32,6 +59,30 @@ void MenuBar::initMenuHelp()
 
     /* Add menu to bar */
     addMenu(menu);
+}
+
+/*!
+ * \brief Open directory with system file explorer
+ * \details
+ * An error popup is displayed if directory doesn't exist or can't be opened.
+ *
+ * \param[in] dirPath
+ * Absolute path of directory to open.
+ */
+void MenuBar::openDirectory(const QString &dirPath)
+{
+    /* Verify directory existence */
+    if(!QDir(dirPath).exists()){
+        qWarning("Unable to open directory, path doesn't exist [path: %s]", qUtf8Printable(dirPath));
+        QMessageBox::warning(this, tr("Open directory"), tr("This path doesn't exist:\n%1").arg(QDir::toNativeSeparators(dirPath)));
+        return;
+    }
+
+    /* Open directory */
+    if(!QDesktopServices::openUrl(QUrl::fromLocalFile(dirPath))){
+        qWarning("Unable to open directory [path: %s]", qUtf8Printable(dirPath));
+        QMessageBox::warning(this, tr("Open directory"), tr("Unable to open directory:\n%1").arg(QDir::toNativeSeparators(dirPath)));
+    }
 }
 
 void MenuBar::showHelpAbout()
@@ -59,9 +110,9 @@ void MenuBar::showHelpAbout()
     // Set credit section
     const tbq::DialogAbout::ListResGroups listRes = {
         {
-            .name = "Icons",
+            .name = tr("Icons"),
             .listRes = {
-                {.source = tbq::RichLink(QUrl("https://www.greaticonressources404.com/free-icon/icon_id_123456"), "Main logo"), .author = "Nice dude", .license = "Nice License"}
+                {.source = tbq::RichLink(QUrl("https://www.greaticonressources404.com/free-icon/icon_id_123456"), tr("Main logo")), .author = "Nice dude", .license = "Nice License"}
             }
         }
     };
