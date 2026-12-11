@@ -6,7 +6,7 @@
  *
  * \note
  * Based on <a href="https://github.com/legerch/projects-template">Projects template repository</a>.
- * Template file version: 2026-12-07
+ * Template file version: 2026-12-11
  */
 
 /**********************************
@@ -41,6 +41,13 @@
 #define LIBRARYNAME_VERSION_PATCH @PROJECT_VERSION_PATCH@
 #define LIBRARYNAME_VERSION       LIBRARYNAME_VERSION_ENCODE(LIBRARYNAME_VERSION_MAJOR, LIBRARYNAME_VERSION_MINOR, LIBRARYNAME_VERSION_PATCH)
 #define LIBRARYNAME_VERSION_STR   "@PROJECT_VERSION@"
+
+/**********************************
+ * Operating system detection
+ *********************************/
+#if defined(__linux__) && !defined(__ANDROID__)
+#   define LIBRARYNAME_OS_LINUX_ONLY    /**< Defined only on Linux desktop distributions (Ubuntu, Fedora, Arch, etc...), Android also defines "__linux__" */
+#endif
 
 /*!
  * \cond INTERNAL
