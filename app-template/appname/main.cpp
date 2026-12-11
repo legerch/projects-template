@@ -6,6 +6,7 @@
 #endif
 
 #include <QApplication>
+#include <QDir>
 #include <QIcon>
 #include <QLocale>
 #include <QStyleHints>
@@ -146,7 +147,8 @@ int main(int argc, char *argv[])
 
     /* Initialize logs */
     configureLogs();
-    qInfo("Application %s is started [version: %s]", APPNAME_INFO_NAME, APPNAME_VERSION_STR);
+    qInfo("Application '%s' is started [version: %s]", APPNAME_INFO_NAME, APPNAME_VERSION_STR);
+    qInfo("Application user data are stored into directory [path: %s]", qUtf8Printable(QDir::toNativeSeparators(AppPaths::dirDataUser())));
 
     /* Choose between QML or widget app */
 #if APPNAME_USE_QML
@@ -176,7 +178,7 @@ int main(int argc, char *argv[])
 
     /* Start the application */
     const int exitCode = app.exec();
-    qInfo("Application %s is stopped [exit code: %d]", APPNAME_INFO_NAME, exitCode);
+    qInfo("Application '%s' is stopped [exit code: %d]", APPNAME_INFO_NAME, exitCode);
 
     return exitCode;
 }

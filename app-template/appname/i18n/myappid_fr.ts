@@ -31,61 +31,66 @@
     </message>
     <message>
         <location filename="../ui/widgets/menu/menubar.cpp" line="32"/>
-        <source>Data directory</source>
-        <translation>Dossier des données</translation>
+        <source>User data directory</source>
+        <translation>Dossier des données utilisateur</translation>
     </message>
     <message>
         <location filename="../ui/widgets/menu/menubar.cpp" line="33"/>
+        <source>Shared data directory</source>
+        <translation>Dossier des données partagées</translation>
+    </message>
+    <message>
+        <location filename="../ui/widgets/menu/menubar.cpp" line="34"/>
         <source>Logs directory</source>
         <translation>Dossier des logs</translation>
     </message>
     <message>
-        <location filename="../ui/widgets/menu/menubar.cpp" line="50"/>
+        <location filename="../ui/widgets/menu/menubar.cpp" line="54"/>
         <source>Help</source>
         <translation>Aide</translation>
     </message>
     <message>
-        <location filename="../ui/widgets/menu/menubar.cpp" line="53"/>
+        <location filename="../ui/widgets/menu/menubar.cpp" line="57"/>
         <source>About</source>
         <translation>À propos</translation>
     </message>
     <message>
-        <location filename="../ui/widgets/menu/menubar.cpp" line="54"/>
+        <location filename="../ui/widgets/menu/menubar.cpp" line="58"/>
         <source>About Qt</source>
         <translation>À propos de Qt</translation>
     </message>
     <message>
-        <location filename="../ui/widgets/menu/menubar.cpp" line="77"/>
-        <location filename="../ui/widgets/menu/menubar.cpp" line="84"/>
+        <location filename="../ui/widgets/menu/menubar.cpp" line="81"/>
+        <location filename="../ui/widgets/menu/menubar.cpp" line="88"/>
         <source>Open directory</source>
         <translation>Ouvrir le dossier</translation>
     </message>
     <message>
-        <location filename="../ui/widgets/menu/menubar.cpp" line="77"/>
+        <location filename="../ui/widgets/menu/menubar.cpp" line="81"/>
         <source>This path doesn&apos;t exist:
 %1</source>
         <translation>Ce chemin n&apos;existe pas :
 %1</translation>
     </message>
     <message>
-        <location filename="../ui/widgets/menu/menubar.cpp" line="84"/>
+        <location filename="../ui/widgets/menu/menubar.cpp" line="88"/>
         <source>Unable to open directory:
 %1</source>
         <translation>Impossible d&apos;ouvrir le dossier :
 %1</translation>
     </message>
     <message>
-        <location filename="../ui/widgets/menu/menubar.cpp" line="96"/>
+        <location filename="../ui/widgets/menu/menubar.cpp" line="100"/>
         <source>This application allow to perform great tasks :)</source>
         <translation>Cette application permet de réaliser de grandes choses :)</translation>
     </message>
     <message>
-        <location filename="../ui/widgets/menu/menubar.cpp" line="113"/>
+        <location filename="../ui/widgets/menu/menubar.cpp" line="117"/>
         <source>Icons</source>
         <translation>Icônes</translation>
     </message>
     <message>
-        <location filename="../ui/widgets/menu/menubar.cpp" line="115"/>
+        <location filename="../ui/widgets/menu/menubar.cpp" line="119"/>
         <source>Main logo</source>
         <translation>Logo principal</translation>
     </message>
