@@ -293,7 +293,7 @@ target_include_directories(${PROJECT_NAME}
         $<BUILD_INTERFACE:${PROJECT_DIR_GENERATED}/include>         # Generated public headers (library_global.h)
 
         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>            # Once installed, all public headers are in the same directory
-    
+
     PRIVATE
         ${PROJECT_DIR_PRIV_SOURCES}                                 # Internal headers, only for internal use
 )

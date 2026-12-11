@@ -103,7 +103,7 @@ configure_file("${PROJECT_FILE_GLOBAL}.in" "${PROJECT_FILE_GLOBAL}")
 set(PROJECT_DEFS_PRIV
     "QT_MESSAGELOGCONTEXT"
     "QT_NO_KEYWORDS"                                                    # Use "Q_SIGNALS/Q_SLOTS/Q_EMIT" instead of "signals/slots/emit" macros (avoid conflicts with other libraries, public headers usable by any project)
-    
+
     "APPNAME_TRANSLATIONS_PATH=\":${PROJECT_DIR_TRANSLATIONS_RES}\""    # Ressources path of translations
 )
 
@@ -166,7 +166,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
     set(PROJECT_RESSOURCES ${PROJECT_RESSOURCES}
         ${PROJECT_DIR_GENERATED}/${PROJECT_FILE_OS_METADATA_WINDOWS}
     )
-    
+
 elseif(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
     ## Application icon: must be copied inside bundle "Resources" folder (referenced by "CFBundleIconFile" in "Info.plist")
     set(PROJECT_FILE_ICON_MACOS "${PRJ_ICON}.icns")
@@ -193,7 +193,7 @@ if(QT_VERSION_MAJOR GREATER_EQUAL 6)
             QML_FILES   ${PROJECT_UI_QML}
         )
     endif()
-    
+
 else()
     add_executable(${PROJECT_NAME} ${PROJECT_FILES})
 endif()

@@ -38,7 +38,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Darwin" AND CMAKE_OSX_DEPLOYMENT_TARGET)
             "  - Qt ${QT_VERSION} minimum: ${PROJECT_MACOS_MIN_QT}\n"
             "  - Current target: ${CMAKE_OSX_DEPLOYMENT_TARGET}\n"
         )
-        
+
         message(STATUS "MacOS deployment target raised from ${CMAKE_OSX_DEPLOYMENT_TARGET} to ${PROJECT_MACOS_MIN_REQUIRED}:\n${PROJECT_MACOS_MIN_DETAILS}")
         set(CMAKE_OSX_DEPLOYMENT_TARGET "${PROJECT_MACOS_MIN_REQUIRED}")
     endif()

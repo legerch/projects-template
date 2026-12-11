@@ -72,7 +72,7 @@ set(PROJECT_HEADERS
 
 set(PROJECT_SOURCES
     helpers/testsrsc.cpp
-    
+
     #main.cpp               # Useful only if custom main loop is used
 )
 
