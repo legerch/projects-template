@@ -1,5 +1,5 @@
 # CMakeLists file based on project template repository: https://github.com/legerch/projects-template
-## Template file version: 2026-12-04
+## Template file version: 2026-12-28
 
 cmake_minimum_required(VERSION 3.28)
 
@@ -83,6 +83,11 @@ add_executable(${PROJECT_NAME} ${PROJECT_FILES})
 # Set minimum C++ standard required
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_${PROJECT_VERSION_MIN_CPP})
 set_target_properties(${PROJECT_NAME} PROPERTIES CXX_EXTENSIONS OFF)    # Use standard C++ only ("-std=c++17" instead of "-std=gnu++17" on GCC/Clang)
+
+# Set output directory: same as library one (Windows: DLLs of library and its dependencies are deployed there), except if already set by parent project
+if(NOT CMAKE_RUNTIME_OUTPUT_DIRECTORY)
+    set_target_properties(${PROJECT_NAME} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_DIR_GENERATED}")
+endif()
 
 # Link needed libraries
 target_link_directories(${PROJECT_NAME} PRIVATE ${PROJECT_LINKING_DIR})
