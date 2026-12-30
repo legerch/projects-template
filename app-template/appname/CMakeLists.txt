@@ -1,5 +1,5 @@
 # CMakeLists file based on project template repository: https://github.com/legerch/projects-template
-## Template file version: 2026-12-07
+## Template file version: 2026-12-30
 
 cmake_minimum_required(VERSION 3.28)
 
@@ -79,6 +79,7 @@ endif()
 # Defines useful path variables for easier CMake configuration
 set(PROJECT_DIR_ROOT                    "${PROJECT_SOURCE_DIR}")
 set(PROJECT_DIR_LOGO                    "${PROJECT_DIR_ROOT}/assets/logos")
+set(PROJECT_DIR_DATA                    "${PROJECT_DIR_ROOT}/data")
 set(PROJECT_DIR_TRANSLATIONS_RELATIVE   "i18n")                                                         # Used for translations sources (".ts") and ressources (".qm") paths
 set(PROJECT_DIR_TRANSLATIONS            "${PROJECT_DIR_ROOT}/${PROJECT_DIR_TRANSLATIONS_RELATIVE}")
 set(PROJECT_DIR_TRANSLATIONS_RES        "/${PROJECT_DIR_TRANSLATIONS_RELATIVE}")                        # Ressources prefix of embedded ".qm" files (provided to sources)
@@ -293,6 +294,23 @@ else()
         VERBATIM
     )
 endif()
+
+# Manage application data
+## Files needed by application (never modified by it), deployed at each build into shared read-only data folder: see "AppPaths::dirDataSharedReadOnly()"
+if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
+    set(PROJECT_DIR_DATA_DEPLOY "$<TARGET_FILE_DIR:${PROJECT_NAME}>/data")
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+    set(PROJECT_DIR_DATA_DEPLOY "$<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/Resources")
+else()
+    set(PROJECT_DIR_DATA_DEPLOY "$<TARGET_FILE_DIR:${PROJECT_NAME}>/../share/${PRJ_COMPANY_ID}/${PRJ_ID}")
+endif()
+
+add_custom_target(${PROJECT_NAME}_data
+    COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different "${PROJECT_DIR_DATA}" "${PROJECT_DIR_DATA_DEPLOY}"
+    COMMENT "Deploy application data"
+    VERBATIM
+)
+add_dependencies(${PROJECT_NAME} ${PROJECT_NAME}_data)
 
 # Set properties of application
 set_target_properties(${PROJECT_NAME} PROPERTIES
