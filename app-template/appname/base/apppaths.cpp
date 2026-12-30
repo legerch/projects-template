@@ -112,6 +112,55 @@ QString AppPaths::dirDataSharedReadOnly()
 }
 
 /*!
+ * \brief Get application cache folder
+ * \details
+ * Folder specific to each user, used for files kept between launches to
+ * save time (downloaded files, thumbnails, etc...). \n
+ * Folder is created if it doesn't exist.
+ *
+ * \warning
+ * Operating system or user can remove those files: application must be
+ * able to create or download them again. \n
+ * Cleaning is not guaranteed either (never done by Windows): application
+ * should remove files that are no longer needed.
+ *
+ * \return
+ * Returns absolute path of cache folder.
+ *
+ * \sa dirDataTmp()
+ */
+QString AppPaths::dirDataCache()
+{
+    const QString dirPath = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
+    QDir().mkpath(dirPath);
+
+    return dirPath;
+}
+
+/*!
+ * \brief Get application temporary folder
+ * \details
+ * Used for working files, only useful during an operation or an execution. \n
+ * Folder is created if it doesn't exist.
+ *
+ * \warning
+ * Files may be removed by operating system (at reboot for example), never
+ * expect to find them at next launch.
+ *
+ * \return
+ * Returns absolute path of temporary folder.
+ *
+ * \sa dirDataCache()
+ */
+QString AppPaths::dirDataTmp()
+{
+    const QString dirPath = QDir(QStandardPaths::writableLocation(QStandardPaths::TempLocation)).filePath(pathAppId());
+    QDir().mkpath(dirPath);
+
+    return dirPath;
+}
+
+/*!
  * \brief Get folder containing application log files
  *
  * \return

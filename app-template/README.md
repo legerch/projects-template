@@ -22,8 +22,9 @@
   - [3.3. Translations](#33-translations)
 - [4. How to use](#4-how-to-use)
   - [4.1. Usage](#41-usage)
-  - [4.2. Application version](#42-application-version)
-    - [4.2.1. Compilation time](#421-compilation-time)
+  - [4.2. Application data](#42-application-data)
+  - [4.3. Application version](#43-application-version)
+    - [4.3.1. Compilation time](#431-compilation-time)
 - [5. License](#5-license)
 
 # 1. Application details
@@ -100,8 +101,24 @@ To add a new language, add it to `PROJECT_TRANSLATIONS_LANGUAGES` list in `appna
 
 _An "usage" section example_
 
-## 4.2. Application version
-### 4.2.1. Compilation time
+## 4.2. Application data
+
+| Data | Windows | MacOS | Linux | Notes |
+|:-:|:-:|:-:|:-:|:-|
+| User data: `logs/` folder | `%LOCALAPPDATA%/mycompanyid/myappid` | `~/Library/Application Support/mycompanyid/myappid` | `~/.local/share/mycompanyid/myappid` | Specific to each user and always writable |
+| Shared data: writable by all users | `%ProgramData%/mycompanyid/myappid` | `/Library/Application Support/mycompanyid/myappid` | `/var/lib/mycompanyid/myappid` | Not created by the application: installer must create it and set its write permissions |
+| Application data: files of `appname/data/` | `<app-dir>/data` | `<bundle>/Contents/Resources` | `<app-dir>/../share/mycompanyid/myappid` | Deployed during build, must be distributed with the application and never modified by it: replace them when updating the application |
+| Cache: files that can be created or downloaded again | `%LOCALAPPDATA%/mycompanyid/myappid/cache` | `~/Library/Caches/mycompanyid/myappid` | `~/.cache/mycompanyid/myappid` | Can be removed at any time when application is closed |
+| Temporary: working files | `%TEMP%/mycompanyid/myappid` | `$TMPDIR/mycompanyid/myappid` | `/tmp/mycompanyid/myappid` | Can be removed at any time when application is closed |
+
+> [!NOTE]
+> Files removed or renamed in `appname/data/` are not removed from build folder: clean it to remove old ones.
+
+> [!TIP]
+> User data, shared data and logs folders can be opened from application menu _Open_.
+
+## 4.3. Application version
+### 4.3.1. Compilation time
 
 In order to easily check at compilation time application version (to manage compatibility between multiple versions for example), macro `APPNAME_VERSION_ENCODE` (defined inside _appname_global.h_ file) can be used:
 ```cpp
