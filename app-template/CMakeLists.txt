@@ -1,5 +1,5 @@
 # CMakeLists file based on project template repository: https://github.com/legerch/projects-template
-## Template file version: 2026-12-10
+## Template file version: 2026-12-30
 
 cmake_minimum_required(VERSION 3.28)
 
@@ -15,11 +15,15 @@ project(AppNameRoot LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+## Load Qt basic configuration
+### Note for CMake module: Qt adds its own "Find" modules to "CMAKE_MODULE_PATH", restore it to let each dependency resolve its own deps (Qt "FindFFmpeg" could be used instead of the VCPKG one otherwise)
+set(PROJECT_MODULE_PATH_BACKUP "${CMAKE_MODULE_PATH}")
+find_package(QT NAMES Qt6 Qt5 REQUIRED)                     # Load Qt CMake specific cfg (set ${QT_VERSION} and Qt minimum requirements)
+set(CMAKE_MODULE_PATH "${PROJECT_MODULE_PATH_BACKUP}")
+
 ## MacOS: deployment target must not be lower than project or Qt minimum (would crash at runtime on older systems)
 ## - Raise it to the highest minimum (Qt version is toolchain dependent)
 ## - Must be done before adding subdirectories so that dependencies use the same target
-find_package(QT NAMES Qt6 Qt5 REQUIRED)     # Load Qt CMake specific cfg (set ${QT_VERSION} and Qt minimum requirements)
-
 if(CMAKE_SYSTEM_NAME STREQUAL "Darwin" AND CMAKE_OSX_DEPLOYMENT_TARGET)
     set(PROJECT_MACOS_MIN_REQUIRED "${PROJECT_VERSION_MIN_MACOS}")
     set(PROJECT_MACOS_MIN_QT "not provided")
