@@ -32,10 +32,10 @@ void MainWindow::uiInit()
 
 void MainWindow::uiInitTitle()
 {
-    const QString title = QString("%1 - v%2 - Qt %3").arg(
-        qApp->applicationName(),
+    const QString title = QString("v%1 - Qt %2 - %3").arg(
         qApp->applicationVersion(),
-        qVersion()
+        qVersion(),
+        qApp->applicationDisplayName()  // Application name must be at the end: Qt appends it otherwise
     );
 
     setWindowTitle(title);
